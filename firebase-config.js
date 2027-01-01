@@ -1,5 +1,5 @@
 window.MEHEK_FIREBASE_CONFIG = {
-  apiKey: "YAIzaSyBJM8mzB28aGc4e5k1aVhgssdAT-TpoJSU",
+  apiKey: "AIzaSyBJM8mzB28aGc4e5k1aVhgssdAT-TpoJSU",
   authDomain: "mehekplanner.firebaseapp.com",
   projectId: "mehekplanner",
   storageBucket: "mehekplanner.firebasestorage.app",

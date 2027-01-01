@@ -256,6 +256,7 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
+  <script src="./firebase-config.js"></script>
 </head>
 <body>
 
@@ -901,14 +902,7 @@
     /* -----------------------------------------------------------------------
        1. FIREBASE CONFIGURATION (mehekplanner)
        ----------------------------------------------------------------------- */
-    const firebaseConfig = {
-      apiKey: "AIzaSyD-mehekplanner-placeholder",
-      authDomain: "mehekplanner.firebaseapp.com",
-      projectId: "mehekplanner",
-      storageBucket: "mehekplanner.firebasestorage.app",
-      messagingSenderId: "000000000000",
-      appId: "1:000000000000:web:mehekplanner"
-    };
+    const firebaseConfig = window.MEHEK_FIREBASE_CONFIG;
 
     const APP_ID = "12weeks-editorial-v2";
     const LOCAL_STORAGE_KEY = "12weeks_editorial_v2_guest_state";
