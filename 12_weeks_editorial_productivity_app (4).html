@@ -1,0 +1,3171 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="blush">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>12 Weeks — Editorial Personal Planner</title>
+
+  <!-- PWA & iOS Home Screen Meta Tags -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="12 Weeks" />
+  <meta id="meta-theme-color" name="theme-color" content="#fdf6f7" />
+  <link id="pwa-apple-icon" rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <link id="pwa-favicon" rel="icon" type="image/png" href="apple-touch-icon.png" />
+  <link id="pwa-manifest" rel="manifest" href="" />
+
+  <!-- Editorial Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* =====================================================================
+       EDITORIAL THEME TOKENS (6 THEMES WITH HIGH-CONTRAST BUTTON TEXT)
+       ===================================================================== */
+    :root, html[data-theme="blush"] {
+      --bg: #fdf6f7;
+      --card: #ffffff;
+      --surface: #f7ebee;
+      --ink: #24161a;
+      --muted: #7b6068;
+      --accent: #b83254;
+      --accent-ink: #ffffff;
+      --accent-soft: #fae3e9;
+      --border: rgba(184, 50, 84, 0.14);
+      --theme-bar: #fdf6f7;
+    }
+
+    html[data-theme="matcha"] {
+      --bg: #f4f7f2;
+      --card: #ffffff;
+      --surface: #e8efe4;
+      --ink: #1a241b;
+      --muted: #5a6d5c;
+      --accent: #3d6b47;
+      --accent-ink: #ffffff;
+      --accent-soft: #dcebd9;
+      --border: rgba(61, 107, 71, 0.15);
+      --theme-bar: #f4f7f2;
+    }
+
+    html[data-theme="butter"] {
+      --bg: #fcfaf2;
+      --card: #ffffff;
+      --surface: #f5efe0;
+      --ink: #241e12;
+      --muted: #75684e;
+      --accent: #e5b83b;
+      --accent-ink: #241e12; /* Crisp dark ink on butter yellow */
+      --accent-soft: #f9ecc4;
+      --border: rgba(180, 138, 28, 0.18);
+      --theme-bar: #fcfaf2;
+    }
+
+    html[data-theme="lavender"] {
+      --bg: #f7f5fc;
+      --card: #ffffff;
+      --surface: #ede8f7;
+      --ink: #1f192b;
+      --muted: #695e82;
+      --accent: #6c4ab6;
+      --accent-ink: #ffffff;
+      --accent-soft: #e6ddf8;
+      --border: rgba(108, 74, 182, 0.15);
+      --theme-bar: #f7f5fc;
+    }
+
+    html[data-theme="espresso"] {
+      --bg: #f7f3ef;
+      --card: #fffdfb;
+      --surface: #ece3da;
+      --ink: #261b14;
+      --muted: #756052;
+      --accent: #7a4427;
+      --accent-ink: #ffffff;
+      --accent-soft: #ead9cc;
+      --border: rgba(122, 68, 39, 0.16);
+      --theme-bar: #f7f3ef;
+    }
+
+    html[data-theme="ink"] {
+      --bg: #111216;
+      --card: #1a1c22;
+      --surface: #23262f;
+      --ink: #f4f4f6;
+      --muted: #9da1b0;
+      --accent: #e88da3;
+      --accent-ink: #181014;
+      --accent-soft: rgba(232, 141, 163, 0.16);
+      --border: rgba(255, 255, 255, 0.09);
+      --theme-bar: #111216;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100dvh;
+      overflow-x: hidden;
+    }
+
+    .font-editorial { font-family: "Instrument Serif", Georgia, serif; }
+    .font-mono-ui { font-family: "JetBrains Mono", monospace; }
+
+    .card-ui {
+      background: var(--card);
+      border: 1px solid var(--border);
+      box-shadow: 0 6px 24px -12px rgba(20, 12, 16, 0.08);
+    }
+    .surface-ui {
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .text-ink { color: var(--ink); }
+    .text-muted { color: var(--muted); }
+    .text-accent { color: var(--accent); }
+    .bg-accent { background: var(--accent); color: var(--accent-ink); }
+    .bg-accent-soft { background: var(--accent-soft); color: var(--ink); }
+
+    /* App Shell */
+    #app-shell {
+      max-width: 460px;
+      margin: 0 auto;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: max-width 0.25s ease;
+    }
+    #app-shell.wide-mode {
+      max-width: 960px;
+    }
+
+    /* Tab Visibility */
+    .tab-view { display: none; }
+    .tab-view.active { display: block; animation: fadeIn 0.2s ease; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Bottom Nav */
+    .nav-btn { transition: all 0.15s ease; }
+    .nav-btn.active {
+      background: var(--accent-soft);
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    /* Strict Modal Isolation */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(15, 10, 14, 0.55);
+      backdrop-filter: blur(6px);
+      display: none;
+      pointer-events: none;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-backdrop.open {
+      display: flex;
+      pointer-events: auto;
+      animation: fadeIn 0.18s ease;
+    }
+
+    /* AI Typing Dots */
+    .ai-dot { animation: aiPulse 1.2s infinite ease-in-out; }
+    .ai-dot:nth-child(2) { animation-delay: 0.2s; }
+    .ai-dot:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes aiPulse {
+      0%, 80%, 100% { opacity: 0.25; transform: scale(0.85); }
+      40% { opacity: 1; transform: scale(1.1); }
+    }
+
+    /* Vision Board Masonry Grid */
+    .vision-masonry {
+      column-count: 2;
+      column-gap: 12px;
+    }
+    #app-shell.wide-mode .vision-masonry {
+      column-count: 3;
+      column-gap: 16px;
+    }
+    .vision-card {
+      break-inside: avoid;
+      margin-bottom: 12px;
+    }
+
+    /* Editorial Quote Card Gradients */
+    .vb-grad-blush { background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 55%, #f48fb1 100%); color: #3a1220; }
+    .vb-grad-matcha { background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 55%, #a5d6a7 100%); color: #16301b; }
+    .vb-grad-golden { background: linear-gradient(135deg, #fff8e1 0%, #ffe082 55%, #ffca28 100%); color: #332407; }
+    .vb-grad-midnight { background: linear-gradient(135deg, #1b1e2b 0%, #2a2438 55%, #3d2c4d 100%); color: #f6f2fa; }
+    .vb-grad-lavender { background: linear-gradient(135deg, #ede7f6 0%, #d1c4e9 55%, #b39ddb 100%); color: #24183d; }
+
+    /* Cycle Calendar Cell Styles */
+    .cal-day {
+      aspect-ratio: 1 / 1;
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      font-size: 12px;
+      font-weight: 600;
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+    .cal-day:active { transform: scale(0.94); }
+    .cal-day.cal-period {
+      background: #d9466a;
+      color: #ffffff;
+    }
+    .cal-day.cal-predicted {
+      border: 1.5px dashed #d9466a;
+      background: rgba(217, 70, 106, 0.08);
+      color: var(--ink);
+    }
+    .cal-day.cal-fertile {
+      background: rgba(56, 148, 122, 0.15);
+      color: var(--ink);
+    }
+    .cal-day.cal-ovulation {
+      background: rgba(56, 148, 122, 0.32);
+      border: 1.5px solid #2b8a70;
+      color: var(--ink);
+    }
+    .cal-day.cal-selected {
+      box-shadow: 0 0 0 2.5px var(--ink);
+    }
+    .cal-day.cal-today-ring {
+      font-weight: 800;
+      text-decoration: underline;
+    }
+
+    /* Hide scrollbar cleanly */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body>
+
+  <!-- ======================================================================= -->
+  <!-- AUTH / LOGIN SCREEN                                                     -->
+  <!-- ======================================================================= -->
+  <div id="auth-screen" class="min-h-[100dvh] flex items-center justify-center p-5">
+    <div class="card-ui rounded-[30px] w-full max-w-[400px] p-6 sm:p-7 space-y-5">
+      <div class="flex flex-col items-center text-center space-y-3">
+        <img id="auth-app-logo" src="" alt="12 Weeks Logo" class="w-16 h-16 rounded-2xl shadow-md border border-[var(--border)]" />
+        <div>
+          <p class="text-[10px] font-mono-ui uppercase tracking-[0.22em] text-accent font-semibold">Editorial Personal Planner</p>
+          <h1 class="font-editorial text-4xl font-bold text-ink mt-0.5">12 <span class="italic font-normal">Weeks</span></h1>
+          <p class="text-xs text-muted mt-1">Private cloud-synced planning, cycle care, vision board &amp; AI memory.</p>
+        </div>
+      </div>
+
+      <!-- Google Sign-In -->
+      <button type="button" data-action="auth-google" class="w-full py-3 px-4 rounded-2xl bg-accent font-semibold text-xs flex items-center justify-center gap-2 shadow-sm hover:opacity-95 active:scale-[0.99] transition">
+        <span>✦</span><span>Continue with Google</span>
+      </button>
+
+      <div class="flex items-center gap-3 text-[10px] font-mono-ui uppercase text-muted">
+        <div class="h-px flex-1 bg-[var(--border)]"></div>
+        <span>or Login ID</span>
+        <div class="h-px flex-1 bg-[var(--border)]"></div>
+      </div>
+
+      <!-- Login ID / Password Form -->
+      <form id="auth-email-form" class="space-y-2.5">
+        <input id="auth-id-input" type="text" placeholder="Login ID or Email (e.g. mehek)" required class="w-full px-3.5 py-2.5 rounded-2xl surface-ui text-xs text-ink outline-none focus:ring-2 focus:ring-[var(--accent)]" />
+        <input id="auth-pass-input" type="password" placeholder="Password (min 6 chars)" required class="w-full px-3.5 py-2.5 rounded-2xl surface-ui text-xs text-ink outline-none focus:ring-2 focus:ring-[var(--accent)]" />
+        <div class="grid grid-cols-2 gap-2 pt-1">
+          <button type="submit" data-mode="signin" class="py-2.5 rounded-2xl surface-ui text-xs font-bold text-ink hover:opacity-90">Sign In</button>
+          <button type="button" data-action="auth-signup" class="py-2.5 rounded-2xl bg-accent-soft text-xs font-bold hover:opacity-90">Create ID</button>
+        </div>
+      </form>
+
+      <button type="button" data-action="auth-guest" class="w-full py-2.5 rounded-2xl text-xs font-semibold text-muted hover:text-ink transition">
+        Continue as Guest (Local Device)
+      </button>
+
+      <p id="auth-error-msg" class="hidden text-[11px] text-center text-rose-600 font-medium bg-rose-50 rounded-xl p-2"></p>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- MAIN APPLICATION SHELL                                                  -->
+  <!-- ======================================================================= -->
+  <div id="app-shell" class="hidden">
+
+    <!-- TOP BAR -->
+    <header class="sticky top-0 z-30 backdrop-blur-md bg-[var(--bg)]/90 border-b border-[var(--border)] px-4 py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <span class="font-editorial text-2xl font-bold tracking-tight text-ink leading-none">
+          12 <span class="italic font-normal text-accent">Weeks</span>
+        </span>
+        <span id="sync-status-pill" class="px-2 py-0.5 rounded-full surface-ui text-[9px] font-mono-ui uppercase tracking-wider text-muted">
+          SYNCING
+        </span>
+      </div>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button type="button" data-action="toggle-wide" id="wide-toggle-btn" title="Toggle Phone / Wide Layout" class="hidden sm:inline-flex px-2.5 py-1.5 rounded-full surface-ui text-[10px] font-bold text-ink">
+          Wide
+        </button>
+        <button type="button" data-action="open-alarms" title="Medicine & Daily Alarms" class="w-8 h-8 rounded-full surface-ui flex items-center justify-center text-sm">
+          ⏰
+        </button>
+        <button type="button" data-action="open-settings" title="Themes, Mode & App Logo" class="w-8 h-8 rounded-full surface-ui flex items-center justify-center text-sm">
+          🎨
+        </button>
+        <button type="button" data-action="logout" class="px-3 py-1.5 rounded-full bg-accent text-[11px] font-bold">
+          Log Out
+        </button>
+      </div>
+    </header>
+
+    <!-- SCROLLABLE MAIN CONTENT -->
+    <main id="main-scroll" class="flex-1 overflow-y-auto px-4 pt-4 pb-28 space-y-4">
+
+      <!-- =================================================================== -->
+      <!-- TAB 1: TODAY'S EDITION                                              -->
+      <!-- =================================================================== -->
+      <section id="tab-today" class="tab-view active space-y-4">
+        <div class="flex items-end justify-between gap-2">
+          <div>
+            <p id="today-date-label" class="text-[10px] font-mono-ui uppercase tracking-[0.2em] text-accent font-semibold"></p>
+            <h1 class="font-editorial text-4xl font-bold text-ink leading-tight">
+              Today's <span class="italic font-normal">Edition</span>
+            </h1>
+          </div>
+          <span id="today-week-badge" class="px-3 py-1 rounded-full bg-accent-soft text-[11px] font-bold">Week 1</span>
+        </div>
+
+        <!-- Cycle Pulse (Female Mode) OR Energy Check-In (Male Mode) -->
+        <div id="today-pulse-card" class="card-ui rounded-3xl p-4 space-y-3"></div>
+
+        <!-- Meds & Daily Alarms Preview -->
+        <div class="card-ui rounded-3xl p-4 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <p class="text-[10px] font-mono-ui uppercase tracking-widest text-accent font-semibold">Meds &amp; Daily Alarms</p>
+            <button type="button" data-action="open-alarms" class="text-[11px] font-bold text-accent">Manage →</button>
+          </div>
+          <div id="today-alarms-list" class="space-y-2"></div>
+        </div>
+
+        <!-- Quick Capture -->
+        <div class="card-ui rounded-3xl p-4 space-y-2.5">
+          <p class="text-[10px] font-mono-ui uppercase tracking-widest text-muted font-semibold">Quick Capture</p>
+          <form id="today-capture-form" class="flex gap-2">
+            <input id="today-capture-input" type="text" placeholder="Add a priority task or thought..." class="flex-1 px-3.5 py-2.5 rounded-2xl surface-ui text-xs text-ink outline-none focus:ring-2 focus:ring-[var(--accent)]" />
+            <button type="submit" class="px-4 py-2.5 rounded-2xl bg-accent text-xs font-bold shrink-0">Add</button>
+          </form>
+        </div>
+
+        <!-- Focus & Actions -->
+        <div class="card-ui rounded-3xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="font-editorial text-2xl font-bold text-ink">Focus &amp; Actions</h2>
+            <span id="today-open-count" class="text-[11px] font-mono-ui text-muted">0 open</span>
+          </div>
+          <div id="today-tasks-list" class="space-y-2"></div>
+        </div>
+
+        <!-- AI Memory Card -->
+        <div class="card-ui rounded-3xl p-4 flex items-center justify-between gap-3">
+          <div>
+            <p class="text-[10px] font-mono-ui uppercase tracking-widest text-accent font-semibold">✦ AI Memory Assistant</p>
+            <p class="text-xs text-ink mt-0.5">Ask what you did 1 month ago, check your cycle, or review goals.</p>
+          </div>
+          <button type="button" data-action="open-ai-drawer" class="px-4 py-2.5 rounded-2xl bg-accent text-xs font-bold shrink-0">Ask AI</button>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- TAB 2: 12-WEEK SEASON                                               -->
+      <!-- =================================================================== -->
+      <section id="tab-season" class="tab-view space-y-4">
+        <div class="flex items-end justify-between">
+          <div>
+            <p class="text-[10px] font-mono-ui uppercase tracking-[0.2em] text-accent font-semibold">Quarterly Blueprint</p>
+            <h1 class="font-editorial text-4xl font-bold text-ink leading-tight">12-Week <span class="italic font-normal">Season</span></h1>
+          </div>
+          <span id="season-progress-pill" class="px-3 py-1 rounded-full bg-accent-soft text-[11px] font-bold">0/12 Done</span>
+        </div>
+
+        <!-- 12-Week Grid -->
+        <div class="card-ui rounded-3xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <p class="text-[10px] font-mono-ui uppercase tracking-widest text-muted font-semibold">Tap a week to select • Double-tap to complete</p>
+          </div>
+          <div id="season-weeks-grid" class="grid grid-cols-4 sm:grid-cols-6 gap-2"></div>
+          <div class="pt-1 flex items-center gap-2">
+            <input id="season-week-focus-input" type="text" placeholder="Focus theme for selected week..." class="flex-1 px-3 py-2 rounded-xl surface-ui text-xs text-ink outline-none" />
+            <button type="button" data-action="toggle-current-week-done" class="px-3 py-2 rounded-xl bg-accent text-[11px] font-bold shrink-0">Toggle Done</button>
+          </div>
+        </div>
+
+        <!-- Key Metrics -->
+        <div class="card-ui rounded-3xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="font-editorial text-2xl font-bold text-ink">Season Metrics</h2>
+            <button type="button" data-action="add-metric" class="text-[11px] font-bold text-accent">+ Metric</button>
+          </div>
+          <div id="season-metrics-grid" class="grid grid-cols-3 gap-2"></div>
+        </div>
+
+        <!-- Season Goals -->
+        <div class="card-ui rounded-3xl p-4 space-y-3">
+          <h2 class="font-editorial text-2xl font-bold text-ink">12-Week Goals</h2>
+          <form id="season-goal-form" class="flex gap-2">
+            <input id="season-goal-input" type="text" placeholder="Add a 12-week goal..." class="flex-1 px-3.5 py-2.5 rounded-2xl surface-ui text-xs text-ink outline-none" />
+            <button type="submit" class="px-4 py-2.5 rounded-2xl bg-accent text-xs font-bold">Add</button>
+          </form>
+          <div id="season-goals-list" class="space-y-2"></div>
+        </div>
+
+        <!-- Vision Board Quick Preview Card -->
+        <div class="card-ui rounded-3xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-[10px] font-mono-ui uppercase tracking-widest text-accent font-semibold">✦ Visual North Star</p>
+              <h2 class="font-editorial text-2xl font-bold text-ink">Vision Board</h2>
+            </div>
+            <button type="button" data-action="jump-vision-board" class="px-3 py-1.5 rounded-full bg-accent-soft text-[11px] font-bold">Open Board →</button>
+          </div>
+          <div id="season-vision-preview" class="grid grid-cols-3 gap-2"></div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- TAB 3: BRAIN DUMP                                                   -->
+      <!-- =================================================================== -->
+      <section id="tab-dump" class="tab-view space-y-4">
+        <div>
+          <p class="text-[10px] font-mono-ui uppercase tracking-[0.2em] text-accent font-semibold">Unfiltered Stream</p>
+          <h1 class="font-editorial text-4xl font-bold text-ink leading-tight">Brain <span class="italic font-normal">Dump</span></h1>
+        </div>
+
+        <div class="card-ui rounded-3xl p-4 space-y-3">
+          <form id="dump-form" class="space-y-2.5">
+            <textarea id="dump-input" rows="3" placeholder="Pour out a thought, win, idea, or reminder..." class="w-full p-3.5 rounded-2xl surface-ui text-xs text-ink outline-none resize-none focus:ring-2 focus:ring-[var(--accent)]"></textarea>
+            <div class="flex items-center justify-between gap-2">
+              <select id="dump-type-select" class="px-3 py-2 rounded-xl surface-ui text-xs text-ink outline-none">
+                <option value="thought">💭 Thought</option>
+                <option value="task">✓ Action Task</option>
+                <option value="win">✨ Win</option>
+              </select>
+              <button type="submit" class="px-5 py-2 rounded-2xl bg-accent text-xs font-bold">Save Entry</button>
+            </div>
+          </form>
+        </div>
+
+        <div id="dump-list" class="space-y-2.5"></div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- TAB 4: CASE FILES (FOLDERS & NOTES)                                 -->
+      <!-- =================================================================== -->
+      <section id="tab-files" class="tab-view space-y-4">
+        <div class="flex items-end justify-between">
+          <div>
+            <p class="text-[10px] font-mono-ui uppercase tracking-[0.2em] text-accent font-semibold">Life Archive</p>
+            <h1 class="font-editorial text-4xl font-bold text-ink leading-tight">Case <span class="italic font-normal">Files</span></h1>
+          </div>
+          <button type="button" data-action="add-folder" class="px-3.5 py-1.5 rounded-full bg-accent text-[11px] font-bold">+ Folder</button>
+        </div>
+
+        <div id="files-folders-grid" class="grid grid-cols-2 gap-2.5"></div>
+
+        <div id="files-editor-card" class="card-ui rounded-3xl p-4 space-y-3 hidden">
+          <div class="flex items-center justify-between">
+            <h2 id="files-active-title" class="font-editorial text-2xl font-bold text-ink"></h2>
+            <button type="button" data-action="delete-active-folder" class="text-[11px] font-semibold text-rose-500">Delete</button>
+          </div>
+          <textarea id="files-note-textarea" rows="7" placeholder="Write notes, plans, links, or reflections for this folder..." class="w-full p-3.5 rounded-2xl surface-ui text-xs text-ink outline-none leading-relaxed"></textarea>
+          <p class="text-[10px] text-muted text-right">Auto-saves as you type</p>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- TAB 5: CYCLE TRACKER (FEMALE) / ENERGY TRACKER (MALE)               -->
+      <!-- =================================================================== -->
+      <section id="tab-cycle" class="tab-view space-y-4">
+        <!-- Rendered dynamically based on settings.genderMode -->
+        <div id="cycle-tab-root" class="space-y-4"></div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- TAB 6: AI MEMORY ASSISTANT                                          -->
+      <!-- =================================================================== -->
+      <section id="tab-ai" class="tab-view space-y-3">
+        <div class="flex items-end justify-between gap-2">
+          <div>
+            <p class="text-[10px] font-mono-ui uppercase tracking-[0.2em] text-accent font-semibold">Personal Chief of Staff</p>
+            <h1 class="font-editorial text-4xl font-bold text-ink leading-tight">AI <span class="italic font-normal">Memory</span></h1>
+          </div>
+          <button type="button" data-action="ai-clear-chat" class="px-3 py-1.5 rounded-full surface-ui text-[11px] font-bold text-muted hover:text-accent">
+            Clear Chat
+          </button>
+        </div>
+
+        <!-- Engine Status Pill + Cloud/Local Toggle -->
+        <div class="card-ui rounded-2xl p-3 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <span id="ai-status-dot" class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
+            <span id="ai-status-label" class="text-[11px] font-bold text-ink truncate">Smart Local Memory (Instant)</span>
+          </div>
+          <button type="button" data-action="ai-toggle-engine" id="ai-engine-toggle-btn" class="px-2.5 py-1 rounded-full bg-accent-soft text-[10px] font-bold shrink-0">
+            Switch to Cloud AI
+          </button>
+        </div>
+
+        <!-- Jump to Any Date -->
+        <div class="card-ui rounded-2xl p-3 flex items-center justify-between gap-2">
+          <div>
+            <p class="text-[10px] font-mono-ui uppercase tracking-wider text-muted font-semibold">Jump to Any Date</p>
+            <p class="text-xs text-ink">Recall everything logged on an exact day</p>
+          </div>
+          <input id="ai-date-picker" type="date" class="px-2.5 py-1.5 rounded-xl surface-ui text-[11px] font-mono-ui text-ink outline-none" />
+        </div>
+
+        <!-- Quick Prompt Chips -->
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" data-action="ai-prompt" data-prompt="What did I do 1 month ago today?" class="px-3 py-1.5 rounded-full surface-ui text-[11px] font-semibold text-ink">📅 1 month ago today?</button>
+          <button type="button" data-action="ai-prompt" data-prompt="When is my next predicted period and what was my last cycle?" class="px-3 py-1.5 rounded-full surface-ui text-[11px] font-semibold text-ink">🩸 Next period?</button>
+          <button type="button" data-action="ai-prompt" data-prompt="Show my vision board goals" class="px-3 py-1.5 rounded-full surface-ui text-[11px] font-semibold text-ink">✦ Vision Board</button>
+          <button type="button" data-action="ai-prompt" data-prompt="Did I take my medicines this week?" class="px-3 py-1.5 rounded-full surface-ui text-[11px] font-semibold text-ink">💊 Meds this week?</button>
+          <button type="button" data-action="ai-prompt" data-prompt="Summarize my recent thoughts & wins" class="px-3 py-1.5 rounded-full surface-ui text-[11px] font-semibold text-ink">✨ Recent wins</button>
+        </div>
+
+        <!-- Chat Messages -->
+        <div id="ai-chat-messages" class="card-ui rounded-3xl p-4 min-h-[260px] max-h-[42dvh] overflow-y-auto space-y-3"></div>
+
+        <!-- Chat Form -->
+        <form id="ai-chat-form" class="flex gap-2">
+          <input id="ai-chat-input" type="text" placeholder="Ask about any date, cycle, vision board, med, or thought..." class="flex-1 px-3.5 py-3 rounded-2xl card-ui text-xs text-ink outline-none focus:ring-2 focus:ring-[var(--accent)]" />
+          <button type="submit" class="px-5 py-3 rounded-2xl bg-accent text-xs font-bold shrink-0">Ask</button>
+        </form>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- TAB 7: FUTURE (VISION BOARD + FUTURE ME & DATA)                     -->
+      <!-- =================================================================== -->
+      <section id="tab-future" class="tab-view space-y-4">
+        <!-- Prominent Top Pill Switcher -->
+        <div class="surface-ui p-1 rounded-2xl grid grid-cols-2 gap-1">
+          <button type="button" data-action="future-subtab" data-subtab="vision" id="future-pill-vision" class="py-2 rounded-xl text-xs font-bold transition bg-accent">
+            ✦ Vision Board
+          </button>
+          <button type="button" data-action="future-subtab" data-subtab="archive" id="future-pill-archive" class="py-2 rounded-xl text-xs font-bold transition text-muted">
+            ∞ Future Me &amp; Data
+          </button>
+        </div>
+
+        <!-- SUBTAB A: VISION BOARD -->
+        <div id="future-view-vision" class="space-y-4">
+          <div class="flex items-end justify-between gap-2">
+            <div>
+              <p class="text-[10px] font-mono-ui uppercase tracking-[0.2em] text-accent font-semibold">Visual Manifestation</p>
+              <h1 class="font-editorial text-4xl font-bold text-ink leading-tight">Vision <span class="italic font-normal">Board</span></h1>
+            </div>
+            <button type="button" data-action="open-vision-modal" class="px-4 py-2 rounded-full bg-accent text-xs font-bold shadow-sm">
+              + Add Vision
+            </button>
+          </div>
+
+          <!-- Category Filter Pills -->
+          <div id="vision-filter-pills" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
+
+          <!-- Masonry Grid -->
+          <div id="vision-board-grid" class="vision-masonry"></div>
+        </div>
+
+        <!-- SUBTAB B: FUTURE ME & DATA -->
+        <div id="future-view-archive" class="hidden space-y-4">
+          <div>
+            <p class="text-[10px] font-mono-ui uppercase tracking-[0.2em] text-accent font-semibold">Time Capsule &amp; Backups</p>
+            <h1 class="font-editorial text-4xl font-bold text-ink leading-tight">Future <span class="italic font-normal">Me</span></h1>
+          </div>
+
+          <!-- Manifesto -->
+          <div class="card-ui rounded-3xl p-4 space-y-2.5">
+            <p class="text-[10px] font-mono-ui uppercase tracking-widest text-accent font-semibold">Personal Manifesto</p>
+            <textarea id="future-manifesto-input" rows="3" placeholder="Who are you becoming over the next 12 weeks?" class="w-full p-3 rounded-2xl surface-ui text-xs text-ink outline-none resize-none"></textarea>
+          </div>
+
+          <!-- Letters to Future Self -->
+          <div class="card-ui rounded-3xl p-4 space-y-3">
+            <h2 class="font-editorial text-2xl font-bold text-ink">Letters to Future Self</h2>
+            <form id="future-letter-form" class="space-y-2">
+              <input id="future-letter-title" type="text" placeholder="Letter title (e.g. Open in June)" class="w-full px-3.5 py-2 rounded-xl surface-ui text-xs text-ink outline-none" />
+              <textarea id="future-letter-body" rows="3" placeholder="Write a message to your future self..." class="w-full p-3 rounded-xl surface-ui text-xs text-ink outline-none resize-none"></textarea>
+              <button type="submit" class="w-full py-2.5 rounded-2xl bg-accent text-xs font-bold">Seal Letter</button>
+            </form>
+            <div id="future-letters-list" class="space-y-2"></div>
+          </div>
+
+          <!-- Zero-Data-Loss Recovery & Backups -->
+          <div class="card-ui rounded-3xl p-4 space-y-3">
+            <div>
+              <p class="text-[10px] font-mono-ui uppercase tracking-widest text-accent font-semibold">Data Safety &amp; Backups</p>
+              <p class="text-xs text-muted mt-0.5">Export a full JSON backup anytime or recover legacy Firestore subcollections.</p>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" data-action="export-json" class="py-2.5 rounded-2xl bg-accent-soft text-xs font-bold">Export JSON</button>
+              <label class="py-2.5 rounded-2xl surface-ui text-xs font-bold text-ink text-center cursor-pointer">
+                Import JSON
+                <input id="import-json-input" type="file" accept=".json,application/json" class="hidden" />
+              </label>
+            </div>
+            <button type="button" data-action="recover-legacy" class="w-full py-2.5 rounded-2xl surface-ui text-xs font-bold text-accent">
+              ↻ Recover Old Data (Legacy Sync)
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- BOTTOM NAVIGATION BAR -->
+    <nav class="fixed sm:sticky bottom-0 left-0 right-0 z-30 backdrop-blur-md bg-[var(--card)]/95 border-t border-[var(--border)] px-2 py-2 flex items-center justify-around gap-1">
+      <button type="button" data-action="switch-tab" data-tab="today" class="nav-btn active flex-1 py-1.5 rounded-xl flex flex-col items-center gap-0.5 text-[10px] text-muted">
+        <span class="text-sm leading-none">☀</span><span>Today</span>
+      </button>
+      <button type="button" data-action="switch-tab" data-tab="season" class="nav-btn flex-1 py-1.5 rounded-xl flex flex-col items-center gap-0.5 text-[10px] text-muted">
+        <span class="text-sm leading-none">◫</span><span>Season</span>
+      </button>
+      <button type="button" data-action="switch-tab" data-tab="dump" class="nav-btn flex-1 py-1.5 rounded-xl flex flex-col items-center gap-0.5 text-[10px] text-muted">
+        <span class="text-sm leading-none">✎</span><span>Dump</span>
+      </button>
+      <button type="button" data-action="switch-tab" data-tab="files" class="nav-btn flex-1 py-1.5 rounded-xl flex flex-col items-center gap-0.5 text-[10px] text-muted">
+        <span class="text-sm leading-none">▢</span><span>Files</span>
+      </button>
+      <button type="button" data-action="switch-tab" data-tab="cycle" id="nav-cycle-btn" class="nav-btn flex-1 py-1.5 rounded-xl flex flex-col items-center gap-0.5 text-[10px] text-muted">
+        <span class="text-sm leading-none">☾</span><span id="nav-cycle-label">Cycle</span>
+      </button>
+      <button type="button" data-action="switch-tab" data-tab="ai" class="nav-btn flex-1 py-1.5 rounded-xl flex flex-col items-center gap-0.5 text-[10px] text-muted">
+        <span class="text-sm leading-none">✦</span><span>AI</span>
+      </button>
+      <button type="button" data-action="switch-tab" data-tab="future" class="nav-btn flex-1 py-1.5 rounded-xl flex flex-col items-center gap-0.5 text-[10px] text-muted">
+        <span class="text-sm leading-none">∞</span><span>Future</span>
+      </button>
+    </nav>
+
+    <!-- FLOATING AI CHATBOT BUTTON -->
+    <button type="button" id="floating-ai-btn" data-action="open-ai-drawer" class="fixed sm:absolute bottom-20 right-4 z-40 px-4 py-2.5 rounded-full bg-accent shadow-xl flex items-center gap-1.5 text-xs font-bold tracking-wide hover:scale-105 active:scale-95 transition">
+      <span>✦</span><span>AI</span>
+    </button>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL: ADD / EDIT VISION BOARD CARD                                     -->
+  <!-- ======================================================================= -->
+  <div id="vision-modal" class="modal-backdrop items-end sm:items-center">
+    <div class="card-ui rounded-t-[28px] sm:rounded-[28px] w-full max-w-[440px] max-h-[88dvh] overflow-y-auto p-5 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-[10px] font-mono-ui uppercase tracking-widest text-accent font-semibold">Vision Board Studio</p>
+          <h3 id="vision-modal-title" class="font-editorial text-2xl font-bold text-ink">Add to Vision Board</h3>
+        </div>
+        <button type="button" data-action="close-modals" class="w-8 h-8 rounded-full surface-ui text-xs font-bold text-ink">✕</button>
+      </div>
+
+      <!-- 3 Creation Modes -->
+      <div class="surface-ui p-1 rounded-2xl grid grid-cols-3 gap-1">
+        <button type="button" data-action="vision-mode" data-mode="upload" id="vb-mode-upload" class="py-1.5 rounded-xl text-[11px] font-bold bg-accent">📷 Photo</button>
+        <button type="button" data-action="vision-mode" data-mode="url" id="vb-mode-url" class="py-1.5 rounded-xl text-[11px] font-bold text-muted">🔗 URL</button>
+        <button type="button" data-action="vision-mode" data-mode="quote" id="vb-mode-quote" class="py-1.5 rounded-xl text-[11px] font-bold text-muted">✦ Quote</button>
+      </div>
+
+      <!-- Storage Capacity Indicator -->
+      <div class="surface-ui rounded-xl px-3 py-2 flex items-center justify-between text-[10px]">
+        <span class="text-muted">Cloud Vision Storage</span>
+        <span id="vision-storage-label" class="font-mono-ui font-bold text-ink">0 KB / 700 KB</span>
+      </div>
+
+      <form id="vision-form" class="space-y-3">
+        <!-- Upload Photo Panel -->
+        <div id="vb-panel-upload" class="space-y-2">
+          <label class="block w-full py-5 px-4 rounded-2xl border-2 border-dashed border-[var(--border)] surface-ui text-center cursor-pointer hover:opacity-90">
+            <span class="text-xs font-bold text-ink block">Tap to choose a photo from device</span>
+            <span class="text-[10px] text-muted">Auto-compressed to fit cloud sync safely</span>
+            <input id="vb-file-input" type="file" accept="image/*" class="hidden" />
+          </label>
+          <img id="vb-upload-preview" src="" alt="Preview" class="hidden w-full max-h-48 object-cover rounded-2xl border border-[var(--border)]" />
+        </div>
+
+        <!-- Paste URL Panel -->
+        <div id="vb-panel-url" class="hidden space-y-2">
+          <input id="vb-url-input" type="url" placeholder="https://example.com/dream-image.jpg" class="w-full px-3.5 py-2.5 rounded-2xl surface-ui text-xs text-ink outline-none" />
+          <img id="vb-url-preview" src="" alt="URL Preview" class="hidden w-full max-h-48 object-cover rounded-2xl border border-[var(--border)]" />
+        </div>
+
+        <!-- Quote / Affirmation Panel -->
+        <div id="vb-panel-quote" class="hidden space-y-2.5">
+          <textarea id="vb-quote-input" rows="3" placeholder="Write your affirmation or editorial quote..." class="w-full p-3 rounded-2xl surface-ui text-xs text-ink outline-none resize-none"></textarea>
+          <div class="flex items-center gap-2 flex-wrap">
+            <button type="button" data-action="vb-select-grad" data-grad="vb-grad-blush" class="vb-grad-btn px-2.5 py-1.5 rounded-full vb-grad-blush text-[10px] font-bold ring-2 ring-[var(--ink)]">Blush Silk</button>
+            <button type="button" data-action="vb-select-grad" data-grad="vb-grad-matcha" class="vb-grad-btn px-2.5 py-1.5 rounded-full vb-grad-matcha text-[10px] font-bold">Matcha Mist</button>
+            <button type="button" data-action="vb-select-grad" data-grad="vb-grad-golden" class="vb-grad-btn px-2.5 py-1.5 rounded-full vb-grad-golden text-[10px] font-bold">Golden Hour</button>
+            <button type="button" data-action="vb-select-grad" data-grad="vb-grad-midnight" class="vb-grad-btn px-2.5 py-1.5 rounded-full vb-grad-midnight text-[10px] font-bold">Midnight Ink</button>
+            <button type="button" data-action="vb-select-grad" data-grad="vb-grad-lavender" class="vb-grad-btn px-2.5 py-1.5 rounded-full vb-grad-lavender text-[10px] font-bold">Lavender Haze</button>
+          </div>
+        </div>
+
+        <!-- Shared Metadata -->
+        <input id="vb-caption-input" type="text" placeholder="Title or caption (optional)" class="w-full px-3.5 py-2.5 rounded-2xl surface-ui text-xs text-ink outline-none" />
+
+        <div class="grid grid-cols-2 gap-2">
+          <select id="vb-category-input" class="px-3 py-2.5 rounded-2xl surface-ui text-xs text-ink outline-none">
+            <option value="Career">💼 Career</option>
+            <option value="Health">🌿 Health</option>
+            <option value="Travel">✈️ Travel</option>
+            <option value="Love">💌 Love</option>
+            <option value="Style">✨ Style</option>
+            <option value="Home">🏡 Home</option>
+            <option value="Mindset">🧠 Mindset</option>
+          </select>
+          <input id="vb-target-input" type="text" placeholder="Target (e.g. Week 8 / July)" class="px-3 py-2.5 rounded-2xl surface-ui text-xs text-ink outline-none" />
+        </div>
+
+        <button type="submit" class="w-full py-3 rounded-2xl bg-accent text-xs font-bold shadow-sm">Save to Vision Board</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL: VISION BOARD LIGHTBOX                                            -->
+  <!-- ======================================================================= -->
+  <div id="vision-lightbox-modal" class="modal-backdrop items-center">
+    <div id="vision-lightbox-content" class="card-ui rounded-[28px] w-full max-w-[440px] max-h-[88dvh] overflow-y-auto p-5 space-y-4 shadow-2xl"></div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL: SLIDE-UP AI MEMORY CHAT DRAWER                                   -->
+  <!-- ======================================================================= -->
+  <div id="ai-drawer-modal" class="modal-backdrop items-end sm:items-center">
+    <div class="card-ui rounded-t-[28px] sm:rounded-[28px] w-full max-w-[440px] max-h-[85dvh] flex flex-col p-4 sm:p-5 shadow-2xl space-y-3">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <p class="text-[10px] font-mono-ui uppercase tracking-widest text-accent font-semibold">AI Memory Drawer</p>
+          <h3 class="font-editorial text-xl font-bold text-ink">Ask Your Archive</h3>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button type="button" data-action="ai-clear-chat" class="px-2.5 py-1.5 rounded-full surface-ui text-[10px] font-bold text-muted hover:text-accent">Clear Chat</button>
+          <button type="button" data-action="close-modals" class="w-8 h-8 rounded-full surface-ui text-xs font-bold text-ink">✕</button>
+        </div>
+      </div>
+
+      <div class="surface-ui rounded-2xl p-2.5 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <span id="ai-drawer-status-dot" class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
+          <span id="ai-drawer-status-label" class="text-[11px] font-bold text-ink truncate">Smart Local Memory (Instant)</span>
+        </div>
+        <button type="button" data-action="ai-toggle-engine" id="ai-drawer-engine-btn" class="px-2.5 py-1 rounded-full bg-accent-soft text-[10px] font-bold shrink-0">
+          Switch to Cloud AI
+        </button>
+      </div>
+
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+          <button type="button" data-action="ai-prompt" data-prompt="What did I do 1 month ago today?" class="px-2.5 py-1 rounded-full surface-ui text-[10px] font-semibold text-ink shrink-0">📅 1 mo ago</button>
+          <button type="button" data-action="ai-prompt" data-prompt="When is my next predicted period?" class="px-2.5 py-1 rounded-full surface-ui text-[10px] font-semibold text-ink shrink-0">🩸 Period</button>
+          <button type="button" data-action="ai-prompt" data-prompt="Show my vision board goals" class="px-2.5 py-1 rounded-full surface-ui text-[10px] font-semibold text-ink shrink-0">✦ Vision</button>
+        </div>
+        <input id="ai-drawer-date-picker" type="date" class="px-2 py-1 rounded-xl surface-ui text-[10px] font-mono-ui text-ink outline-none shrink-0" />
+      </div>
+
+      <div id="ai-drawer-messages" class="flex-1 min-h-[200px] max-h-[42dvh] overflow-y-auto space-y-3 p-1"></div>
+
+      <form id="ai-drawer-form" class="flex gap-2 pt-1">
+        <input id="ai-drawer-input" type="text" placeholder="Ask about any date, cycle, vision, med..." class="flex-1 px-3.5 py-2.5 rounded-2xl surface-ui text-xs text-ink outline-none focus:ring-2 focus:ring-[var(--accent)]" />
+        <button type="submit" class="px-4 py-2.5 rounded-2xl bg-accent text-xs font-bold shrink-0">Ask</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL: APPEARANCE, THEMES, MODE & APP LOGO                              -->
+  <!-- ======================================================================= -->
+  <div id="settings-modal" class="modal-backdrop items-end sm:items-center">
+    <div class="card-ui rounded-t-[28px] sm:rounded-[28px] w-full max-w-[440px] max-h-[88dvh] overflow-y-auto p-5 space-y-5 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-[10px] font-mono-ui uppercase tracking-widest text-accent font-semibold">Studio Settings</p>
+          <h3 class="font-editorial text-2xl font-bold text-ink">Themes &amp; App Logo</h3>
+        </div>
+        <button type="button" data-action="close-modals" class="w-8 h-8 rounded-full surface-ui text-xs font-bold text-ink">✕</button>
+      </div>
+
+      <!-- 6 Editorial Themes -->
+      <div class="space-y-2">
+        <p class="text-[10px] font-mono-ui uppercase tracking-widest text-muted font-semibold">Color Palette</p>
+        <div class="grid grid-cols-3 gap-2">
+          <button type="button" data-action="set-theme" data-theme="blush" class="p-2.5 rounded-2xl surface-ui text-xs font-bold text-ink flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-full bg-[#b83254]"></span>Blush</button>
+          <button type="button" data-action="set-theme" data-theme="matcha" class="p-2.5 rounded-2xl surface-ui text-xs font-bold text-ink flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-full bg-[#3d6b47]"></span>Matcha</button>
+          <button type="button" data-action="set-theme" data-theme="butter" class="p-2.5 rounded-2xl surface-ui text-xs font-bold text-ink flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-full bg-[#e5b83b]"></span>Butter</button>
+          <button type="button" data-action="set-theme" data-theme="lavender" class="p-2.5 rounded-2xl surface-ui text-xs font-bold text-ink flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-full bg-[#6c4ab6]"></span>Lavender</button>
+          <button type="button" data-action="set-theme" data-theme="espresso" class="p-2.5 rounded-2xl surface-ui text-xs font-bold text-ink flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-full bg-[#7a4427]"></span>Espresso</button>
+          <button type="button" data-action="set-theme" data-theme="ink" class="p-2.5 rounded-2xl surface-ui text-xs font-bold text-ink flex items-center gap-2"><span class="w-3.5 h-3.5 rounded-full bg-[#1a1c22] border border-white/30"></span>Ink</button>
+        </div>
+      </div>
+
+      <!-- Mode Switch (Female Cycle vs Male Energy) -->
+      <div class="space-y-2">
+        <p class="text-[10px] font-mono-ui uppercase tracking-widest text-muted font-semibold">Wellness Tracker Mode</p>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" data-action="set-gender-mode" data-mode="female" id="mode-btn-female" class="py-2.5 rounded-2xl surface-ui text-xs font-bold text-ink">☾ Cycle Mode</button>
+          <button type="button" data-action="set-gender-mode" data-mode="male" id="mode-btn-male" class="py-2.5 rounded-2xl surface-ui text-xs font-bold text-ink">⚡ Energy Mode</button>
+        </div>
+      </div>
+
+      <!-- PWA Home Screen Logo Preview & Download -->
+      <div class="surface-ui rounded-2xl p-3.5 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <img id="settings-logo-preview" src="" alt="12 Weeks Icon" class="w-12 h-12 rounded-xl shadow-sm border border-[var(--border)]" />
+          <div>
+            <p class="text-xs font-bold text-ink">Home Screen Logo</p>
+            <p class="text-[10px] text-muted">512×512 editorial PNG</p>
+          </div>
+        </div>
+        <button type="button" data-action="download-app-logo" class="px-3 py-1.5 rounded-full bg-accent text-[11px] font-bold">Download PNG</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL: MEDICINE & DAILY ALARMS STUDIO                                   -->
+  <!-- ======================================================================= -->
+  <div id="alarms-modal" class="modal-backdrop items-end sm:items-center">
+    <div class="card-ui rounded-t-[28px] sm:rounded-[28px] w-full max-w-[440px] max-h-[88dvh] overflow-y-auto p-5 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-[10px] font-mono-ui uppercase tracking-widest text-accent font-semibold">Daily Care</p>
+          <h3 class="font-editorial text-2xl font-bold text-ink">Meds &amp; Alarms</h3>
+        </div>
+        <button type="button" data-action="close-modals" class="w-8 h-8 rounded-full surface-ui text-xs font-bold text-ink">✕</button>
+      </div>
+
+      <form id="alarm-add-form" class="grid grid-cols-3 gap-2">
+        <input id="alarm-name-input" type="text" placeholder="Medicine / Habit" required class="col-span-2 px-3 py-2.5 rounded-xl surface-ui text-xs text-ink outline-none" />
+        <input id="alarm-time-input" type="time" required class="px-2.5 py-2.5 rounded-xl surface-ui text-xs font-mono-ui text-ink outline-none" />
+        <button type="submit" class="col-span-3 py-2.5 rounded-2xl bg-accent text-xs font-bold">+ Add Daily Alarm</button>
+      </form>
+
+      <div id="alarms-modal-list" class="space-y-2"></div>
+
+      <div class="flex gap-2 pt-1">
+        <button type="button" data-action="test-chime" class="flex-1 py-2 rounded-xl surface-ui text-[11px] font-bold text-ink">🔔 Test Chime</button>
+        <button type="button" data-action="export-alarms-ics" class="flex-1 py-2 rounded-xl bg-accent-soft text-[11px] font-bold">📅 Export .ICS</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast-box" class="fixed top-4 left-1/2 -translate-x-1/2 z-[80] hidden px-4 py-2 rounded-full bg-accent text-xs font-bold shadow-xl pointer-events-none"></div>
+
+  <!-- ======================================================================= -->
+  <!-- APPLICATION LOGIC (FIREBASE + STATE + VISION BOARD + CYCLE + AI)        -->
+  <!-- ======================================================================= -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getAuth,
+      onAuthStateChanged,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signInWithEmailAndPassword,
+      createUserWithEmailAndPassword,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      setDoc,
+      onSnapshot,
+      collection,
+      getDocs
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    /* -----------------------------------------------------------------------
+       1. FIREBASE CONFIGURATION (mehekplanner)
+       ----------------------------------------------------------------------- */
+    const firebaseConfig = {
+      apiKey: "AIzaSyD-mehekplanner-placeholder",
+      authDomain: "mehekplanner.firebaseapp.com",
+      projectId: "mehekplanner",
+      storageBucket: "mehekplanner.firebasestorage.app",
+      messagingSenderId: "000000000000",
+      appId: "1:000000000000:web:mehekplanner"
+    };
+
+    const APP_ID = "12weeks-editorial-v2";
+    const LOCAL_STORAGE_KEY = "12weeks_editorial_v2_guest_state";
+
+    let app = null;
+    let auth = null;
+    let db = null;
+    let firebaseReady = false;
+
+    try {
+      app = initializeApp(firebaseConfig);
+      auth = getAuth(app);
+      db = getFirestore(app);
+      firebaseReady = true;
+    } catch (err) {
+      console.warn("Firebase init fallback to local guest:", err);
+    }
+
+    /* -----------------------------------------------------------------------
+       2. DEFAULT STATE & ZERO-DATA-LOSS GUARDS
+       ----------------------------------------------------------------------- */
+    function getDefaultState() {
+      return {
+        thoughts: [],
+        goals: [],
+        folders: [
+          { id: "f1", icon: "💼", name: "Career", note: "" },
+          { id: "f2", icon: "🌿", name: "Health", note: "" },
+          { id: "f3", icon: "✨", name: "Creative", note: "" },
+          { id: "f4", icon: "💌", name: "Personal", note: "" }
+        ],
+        letters: [],
+        visionBoard: [], // NEW: Non-destructive addition inside data/main
+        settings: {
+          theme: "blush",
+          genderMode: "female",
+          currentWeek: 1,
+          completedWeeks: [],
+          weekFocuses: {},
+          manifesto: "",
+          customAccent: "",
+          metrics: [
+            { id: "m1", label: "saved", prefix: "$", value: 0 },
+            { id: "m2", label: "km", prefix: "", value: 0 },
+            { id: "m3", label: "lessons", prefix: "", value: 0 }
+          ],
+          alarms: [],
+          alarmLogs: {},
+          cycleData: {
+            cycleLength: 28,
+            periodDuration: 5,
+            lastPeriodStart: "",
+            periodHistory: [], // Array of { start: 'YYYY-MM-DD', end: 'YYYY-MM-DD' | '' } or 'YYYY-MM-DD' strings
+            dailyLogs: {} // { 'YYYY-MM-DD': { flow, mood, symptoms: [], note, isPeriodDay } }
+          },
+          energyLogs: {}
+        }
+      };
+    }
+
+    let state = getDefaultState();
+    let currentUser = null;
+    let isLocalGuest = false;
+    let cloudHydrated = false; // CRITICAL GUARD: Never write to Firestore until true
+    let unsubFirestore = null;
+    let saveTimer = null;
+
+    // UI State
+    let activeTab = "today";
+    let activeFutureSubtab = "vision"; // "vision" | "archive"
+    let activeFolderId = null;
+    let activeVisionFilter = "All";
+    let visionModalMode = "upload"; // "upload" | "url" | "quote"
+    let visionSelectedGrad = "vb-grad-blush";
+    let visionUploadedDataUrl = "";
+    let editingVisionId = null;
+
+    // Cycle Calendar UI State
+    const nowInit = new Date();
+    let cycleCalYear = nowInit.getFullYear();
+    let cycleCalMonth = nowInit.getMonth();
+    let cycleSelectedDate = formatDateISO(nowInit);
+    let cycleSettingsOpen = false;
+
+    // AI Assistant State
+    let aiMode = "local"; // Default to instant Smart Local Memory
+    let aiChatHistory = [{
+      role: "assistant",
+      text: "Hello! I'm your 12 Weeks AI Memory. Ask me about any date, your cycle, vision board goals, medicines, or past thoughts.",
+      meta: "Smart Local Memory Ready"
+    }];
+    let aiBusy = false;
+    let aiRequestSeq = 0;
+    let aiAbortController = null;
+    let cachedAISdk = null;
+
+    const $ = (id) => document.getElementById(id);
+
+    /* -----------------------------------------------------------------------
+       3. DATE & UTILITY HELPERS
+       ----------------------------------------------------------------------- */
+    function formatDateISO(d) {
+      const yr = d.getFullYear();
+      const mo = String(d.getMonth() + 1).padStart(2, "0");
+      const da = String(d.getDate()).padStart(2, "0");
+      return `${yr}-${mo}-${da}`;
+    }
+
+    function parseISO(str) {
+      if (!str || !/^\d{4}-\d{2}-\d{2}$/.test(str)) return null;
+      const [y, m, d] = str.split("-").map(Number);
+      return new Date(y, m - 1, d);
+    }
+
+    function addDaysISO(iso, days) {
+      const dt = parseISO(iso);
+      if (!dt) return "";
+      dt.setDate(dt.getDate() + days);
+      return formatDateISO(dt);
+    }
+
+    function diffDaysISO(startISO, endISO) {
+      const a = parseISO(startISO);
+      const b = parseISO(endISO);
+      if (!a || !b) return 0;
+      return Math.round((b - a) / 86400000);
+    }
+
+    function todayISO() {
+      return formatDateISO(new Date());
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const box = $("toast-box");
+      if (!box) return;
+      box.textContent = msg;
+      box.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.add("hidden"), 2600);
+    }
+
+    function setSyncPill(label) {
+      const pill = $("sync-status-pill");
+      if (pill) pill.textContent = label;
+    }
+
+    /* -----------------------------------------------------------------------
+       4. 512x512 PWA APP LOGO & MANIFEST GENERATOR
+       ----------------------------------------------------------------------- */
+    let generatedLogoDataUrl = "";
+    function generateAppLogo() {
+      try {
+        const canvas = document.createElement("canvas");
+        canvas.width = 512;
+        canvas.height = 512;
+        const ctx = canvas.getContext("2d");
+
+        // Satin blush gradient
+        const grad = ctx.createLinearGradient(0, 0, 512, 512);
+        grad.addColorStop(0, "#fdf2f5");
+        grad.addColorStop(0.55, "#f8dce4");
+        grad.addColorStop(1, "#f2c2d0");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 512, 512);
+
+        // Editorial double border
+        ctx.strokeStyle = "#b83254";
+        ctx.lineWidth = 10;
+        ctx.strokeRect(24, 24, 464, 464);
+        ctx.lineWidth = 3;
+        ctx.strokeRect(40, 40, 432, 432);
+
+        // Sparkle accents
+        ctx.fillStyle = "#b83254";
+        ctx.font = "36px Georgia, serif";
+        ctx.textAlign = "center";
+        ctx.fillText("✦", 95, 110);
+        ctx.fillText("✦", 417, 425);
+
+        // Bold "12"
+        ctx.fillStyle = "#24161a";
+        ctx.font = "bold 190px Georgia, serif";
+        ctx.fillText("12", 256, 265);
+
+        // Italic "weeks"
+        ctx.fillStyle = "#b83254";
+        ctx.font = "italic 78px Georgia, serif";
+        ctx.fillText("weeks", 256, 355);
+
+        generatedLogoDataUrl = canvas.toDataURL("image/png");
+
+        const authLogo = $("auth-app-logo");
+        const settingsLogo = $("settings-logo-preview");
+        const appleIcon = $("pwa-apple-icon");
+        const favicon = $("pwa-favicon");
+        if (authLogo) authLogo.src = generatedLogoDataUrl;
+        if (settingsLogo) settingsLogo.src = generatedLogoDataUrl;
+        if (appleIcon) appleIcon.href = generatedLogoDataUrl;
+        if (favicon) favicon.href = generatedLogoDataUrl;
+
+        // Dynamic Web App Manifest
+        const manifest = {
+          name: "12 Weeks — Editorial Planner",
+          short_name: "12 Weeks",
+          start_url: ".",
+          display: "standalone",
+          background_color: "#fdf6f7",
+          theme_color: "#b83254",
+          icons: [{ src: generatedLogoDataUrl, sizes: "512x512", type: "image/png" }]
+        };
+        const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+        const manifestEl = $("pwa-manifest");
+        if (manifestEl) manifestEl.href = URL.createObjectURL(blob);
+      } catch (err) {
+        console.warn("Logo generation skipped:", err);
+      }
+    }
+
+    /* -----------------------------------------------------------------------
+       5. STATE HYDRATION, CLOUD SYNC & LEGACY RECOVERY
+       ----------------------------------------------------------------------- */
+    function deepMergeState(incoming) {
+      const def = getDefaultState();
+      const s = incoming || {};
+      const st = s.settings || {};
+      const cd = st.cycleData || {};
+
+      return {
+        thoughts: Array.isArray(s.thoughts) ? s.thoughts : def.thoughts,
+        goals: Array.isArray(s.goals) ? s.goals : def.goals,
+        folders: Array.isArray(s.folders) && s.folders.length ? s.folders : def.folders,
+        letters: Array.isArray(s.letters) ? s.letters : def.letters,
+        visionBoard: Array.isArray(s.visionBoard) ? s.visionBoard : def.visionBoard,
+        settings: {
+          ...def.settings,
+          ...st,
+          weekFocuses: st.weekFocuses || {},
+          completedWeeks: Array.isArray(st.completedWeeks) ? st.completedWeeks : [],
+          metrics: Array.isArray(st.metrics) && st.metrics.length ? st.metrics : def.metrics,
+          alarms: Array.isArray(st.alarms) ? st.alarms : [],
+          alarmLogs: st.alarmLogs || {},
+          energyLogs: st.energyLogs || {},
+          cycleData: {
+            ...def.settings.cycleData,
+            ...cd,
+            periodHistory: Array.isArray(cd.periodHistory) ? cd.periodHistory : [],
+            dailyLogs: cd.dailyLogs || {}
+          }
+        }
+      };
+    }
+
+    function scheduleSave() {
+      // Always save locally as backup
+      try {
+        localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(state));
+      } catch (_) {}
+
+      if (isLocalGuest || !currentUser || !db || !cloudHydrated) return;
+
+      clearTimeout(saveTimer);
+      setSyncPill("SAVING");
+      saveTimer = setTimeout(async () => {
+        try {
+          const ref = doc(db, "artifacts", APP_ID, "users", currentUser.uid, "data", "main");
+          await setDoc(ref, state, { merge: true });
+          setSyncPill("SYNCED");
+        } catch (err) {
+          console.error("Firestore save error:", err);
+          setSyncPill("OFFLINE");
+        }
+      }, 350);
+    }
+
+    async function migrateLegacyFirestoreData(uid, manual = false) {
+      if (!db || !uid) return 0;
+      let recoveredCount = 0;
+      const legacyCols = ["thoughts", "tasks", "goals", "folders", "letters", "settings"];
+
+      try {
+        for (const colName of legacyCols) {
+          const snap = await getDocs(collection(db, "artifacts", APP_ID, "users", uid, colName));
+          if (snap.empty) continue;
+
+          snap.forEach((d) => {
+            const data = d.data();
+            if (colName === "thoughts" || colName === "tasks") {
+              if (!state.thoughts.some((t) => t.id === d.id)) {
+                state.thoughts.push({
+                  id: d.id,
+                  text: data.text || data.title || "",
+                  type: colName === "tasks" ? "task" : (data.type || "thought"),
+                  done: !!data.done,
+                  date: data.date || todayISO()
+                });
+                recoveredCount++;
+              }
+            } else if (colName === "goals") {
+              if (!state.goals.some((g) => g.id === d.id)) {
+                state.goals.push({ id: d.id, text: data.text || data.title || "", done: !!data.done, date: data.date || todayISO() });
+                recoveredCount++;
+              }
+            } else if (colName === "folders") {
+              if (!state.folders.some((f) => f.id === d.id)) {
+                state.folders.push({ id: d.id, icon: data.icon || "📁", name: data.name || "Folder", note: data.note || "" });
+                recoveredCount++;
+              }
+            } else if (colName === "letters") {
+              if (!state.letters.some((l) => l.id === d.id)) {
+                state.letters.push({ id: d.id, title: data.title || "Letter", body: data.body || "", date: data.date || todayISO() });
+                recoveredCount++;
+              }
+            } else if (colName === "settings" && data) {
+              if (data.manifesto && !state.settings.manifesto) {
+                state.settings.manifesto = data.manifesto;
+                recoveredCount++;
+              }
+            }
+          });
+        }
+
+        if (recoveredCount > 0) {
+          scheduleSave();
+          renderAll();
+          showToast(`Recovered ${recoveredCount} legacy item(s)!`);
+        } else if (manual) {
+          showToast("All legacy data is already synced");
+        }
+      } catch (err) {
+        if (manual) showToast("Legacy recovery checked");
+      }
+      return recoveredCount;
+    }
+
+    function connectUserCloud(user) {
+      if (unsubFirestore) {
+        try { unsubFirestore(); } catch (_) {}
+      }
+      cloudHydrated = false;
+      setSyncPill("SYNCING");
+
+      const ref = doc(db, "artifacts", APP_ID, "users", user.uid, "data", "main");
+      unsubFirestore = onSnapshot(
+        ref,
+        async (snap) => {
+          if (snap.exists()) {
+            state = deepMergeState(snap.data());
+          } else {
+            state = getDefaultState();
+          }
+          const wasHydrated = cloudHydrated;
+          cloudHydrated = true;
+          setSyncPill("SYNCED");
+          applyTheme(state.settings.theme, false);
+          renderAll();
+
+          if (!wasHydrated) {
+            await migrateLegacyFirestoreData(user.uid, false);
+          }
+        },
+        (err) => {
+          console.warn("Firestore snapshot error:", err);
+          setSyncPill("OFFLINE");
+        }
+      );
+    }
+
+    /* -----------------------------------------------------------------------
+       6. THEME & LAYOUT HELPERS
+       ----------------------------------------------------------------------- */
+    function applyTheme(themeName, save = true) {
+      const valid = ["blush", "matcha", "butter", "lavender", "espresso", "ink"].includes(themeName) ? themeName : "blush";
+      document.documentElement.setAttribute("data-theme", valid);
+      state.settings.theme = valid;
+
+      const themeColors = {
+        blush: "#fdf6f7",
+        matcha: "#f4f7f2",
+        butter: "#fcfaf2",
+        lavender: "#f7f5fc",
+        espresso: "#f7f3ef",
+        ink: "#111216"
+      };
+      const metaBar = $("meta-theme-color");
+      if (metaBar) metaBar.setAttribute("content", themeColors[valid] || "#fdf6f7");
+
+      if (save) scheduleSave();
+    }
+
+    function switchTab(tabId) {
+      activeTab = tabId;
+      document.querySelectorAll(".tab-view").forEach((s) => s.classList.remove("active"));
+      const target = $(`tab-${tabId}`);
+      if (target) target.classList.add("active");
+
+      document.querySelectorAll(".nav-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.tab === tabId);
+      });
+
+      const fab = $("floating-ai-btn");
+      if (fab) fab.style.display = tabId === "ai" ? "none" : "flex";
+
+      const scroller = $("main-scroll");
+      if (scroller) scroller.scrollTop = 0;
+    }
+
+    function closeAllModals() {
+      document.querySelectorAll(".modal-backdrop").forEach((m) => m.classList.remove("open"));
+    }
+
+    /* -----------------------------------------------------------------------
+       7. CYCLE TRACKER ENGINE (EASY 1-TAP + CALENDAR + INSIGHTS)
+       ----------------------------------------------------------------------- */
+    function normalizePeriodHistory() {
+      const cd = state.settings.cycleData;
+      const raw = Array.isArray(cd.periodHistory) ? cd.periodHistory : [];
+      const list = raw.map((item) => {
+        if (typeof item === "string") return { start: item, end: "" };
+        return { start: item.start || "", end: item.end || "" };
+      }).filter((x) => parseISO(x.start));
+
+      // Also include lastPeriodStart if not in history
+      if (cd.lastPeriodStart && parseISO(cd.lastPeriodStart) && !list.some((x) => x.start === cd.lastPeriodStart)) {
+        list.push({ start: cd.lastPeriodStart, end: "" });
+      }
+
+      list.sort((a, b) => (a.start < b.start ? 1 : -1)); // Newest first
+      return list;
+    }
+
+    function getCycleInsights() {
+      const cd = state.settings.cycleData;
+      const history = normalizePeriodHistory();
+
+      // Calculate average cycle length if >= 2 cycles logged
+      let avgCycle = Number(cd.cycleLength) || 28;
+      if (history.length >= 2) {
+        const diffs = [];
+        for (let i = 0; i < history.length - 1; i++) {
+          const d = diffDaysISO(history[i + 1].start, history[i].start);
+          if (d >= 18 && d <= 45) diffs.push(d);
+        }
+        if (diffs.length) {
+          avgCycle = Math.round(diffs.reduce((a, b) => a + b, 0) / diffs.length);
+        }
+      }
+
+      // Calculate average period duration
+      let avgDuration = Number(cd.periodDuration) || 5;
+      const durDiffs = history
+        .filter((h) => h.end && parseISO(h.end))
+        .map((h) => diffDaysISO(h.start, h.end) + 1)
+        .filter((d) => d >= 2 && d <= 10);
+      if (durDiffs.length >= 2) {
+        avgDuration = Math.round(durDiffs.reduce((a, b) => a + b, 0) / durDiffs.length);
+      }
+
+      const latest = history[0] || null;
+      const today = todayISO();
+
+      if (!latest) {
+        return {
+          hasData: false,
+          avgCycle,
+          avgDuration,
+          history,
+          onPeriodToday: false,
+          cycleDay: null,
+          phase: "Unlogged",
+          phaseTip: "Tap 'Period Started Today' to unlock your phase ring, predictions, and daily care tips.",
+          nextPeriodStart: "",
+          daysUntilNext: null,
+          ovulationDate: "",
+          fertileStart: "",
+          fertileEnd: ""
+        };
+      }
+
+      const cycleDay = diffDaysISO(latest.start, today) + 1;
+      const nextPeriodStart = addDaysISO(latest.start, avgCycle);
+      const daysUntilNext = diffDaysISO(today, nextPeriodStart);
+      const ovulationDate = addDaysISO(nextPeriodStart, -14);
+      const fertileStart = addDaysISO(ovulationDate, -4);
+      const fertileEnd = addDaysISO(ovulationDate, 1);
+
+      // Determine if currently on period today
+      const todayLog = cd.dailyLogs[today];
+      const withinLatestEnd = latest.end
+        ? (today >= latest.start && today <= latest.end)
+        : (cycleDay >= 1 && cycleDay <= avgDuration);
+      const onPeriodToday = todayLog?.isPeriodDay === true || (todayLog?.isPeriodDay !== false && withinLatestEnd);
+
+      let phase = "Follicular";
+      let phaseTip = "Rising energy & clarity — great time for brainstorming, workouts, and starting new projects.";
+
+      if (onPeriodToday || (cycleDay >= 1 && cycleDay <= avgDuration)) {
+        phase = "Menstrual";
+        phaseTip = "Rest, hydrate, and prioritize warm, iron-rich foods. Keep your schedule gentle today.";
+      } else if (today >= fertileStart && today <= fertileEnd) {
+        phase = "Ovulation";
+        phaseTip = "Peak confidence & social energy — ideal for big conversations, presentations, and creative output.";
+      } else if (cycleDay > avgCycle - 14) {
+        phase = "Luteal";
+        phaseTip = "Wind down & focus on finishing open tasks. Magnesium, complex carbs, and extra sleep help.";
+      }
+
+      return {
+        hasData: true,
+        avgCycle,
+        avgDuration,
+        history,
+        latest,
+        onPeriodToday,
+        cycleDay: Math.max(1, cycleDay),
+        phase,
+        phaseTip,
+        nextPeriodStart,
+        daysUntilNext,
+        ovulationDate,
+        fertileStart,
+        fertileEnd
+      };
+    }
+
+    function isDateLoggedPeriod(iso, insights) {
+      const log = state.settings.cycleData.dailyLogs[iso];
+      if (log && typeof log.isPeriodDay === "boolean") return log.isPeriodDay;
+      for (const h of insights.history) {
+        const end = h.end || addDaysISO(h.start, insights.avgDuration - 1);
+        if (iso >= h.start && iso <= end) return true;
+      }
+      return false;
+    }
+
+    function togglePeriodStartedOrEndedToday() {
+      const today = todayISO();
+      const cd = state.settings.cycleData;
+      const insights = getCycleInsights();
+      const history = normalizePeriodHistory();
+
+      if (insights.onPeriodToday && history.length) {
+        // Mark period ended today
+        history[0].end = today;
+        cd.periodHistory = history;
+        if (!cd.dailyLogs[today]) cd.dailyLogs[today] = {};
+        cd.dailyLogs[today].isPeriodDay = false;
+        showToast("✓ Period marked ended today");
+      } else {
+        // Start a new period today
+        if (!history.some((h) => h.start === today)) {
+          history.unshift({ start: today, end: "" });
+        }
+        cd.periodHistory = history;
+        cd.lastPeriodStart = today;
+        if (!cd.dailyLogs[today]) cd.dailyLogs[today] = {};
+        cd.dailyLogs[today].isPeriodDay = true;
+        if (!cd.dailyLogs[today].flow) cd.dailyLogs[today].flow = "Medium";
+        showToast("🩸 Period started today logged");
+      }
+      cycleSelectedDate = today;
+      scheduleSave();
+      renderAll();
+    }
+
+    function toggleSelectedDatePeriodDay() {
+      const iso = cycleSelectedDate;
+      const cd = state.settings.cycleData;
+      const insights = getCycleInsights();
+      const currentlyPeriod = isDateLoggedPeriod(iso, insights);
+
+      if (!cd.dailyLogs[iso]) cd.dailyLogs[iso] = {};
+      cd.dailyLogs[iso].isPeriodDay = !currentlyPeriod;
+
+      if (!currentlyPeriod) {
+        // If no period start within 7 days before this date, also add to periodHistory
+        const history = normalizePeriodHistory();
+        const nearStart = history.some((h) => Math.abs(diffDaysISO(h.start, iso)) <= 7);
+        if (!nearStart) {
+          history.unshift({ start: iso, end: "" });
+          history.sort((a, b) => (a.start < b.start ? 1 : -1));
+          cd.periodHistory = history;
+          cd.lastPeriodStart = history[0].start;
+        }
+        showToast(`🩸 Marked ${iso} as period day`);
+      } else {
+        showToast(`Removed period mark for ${iso}`);
+      }
+      scheduleSave();
+      renderAll();
+    }
+
+    function renderCycleTab() {
+      const root = $("cycle-tab-root");
+      if (!root) return;
+
+      const isFemale = state.settings.genderMode !== "male";
+      const navLabel = $("nav-cycle-label");
+      if (navLabel) navLabel.textContent = isFemale ? "Cycle" : "Energy";
+
+      if (!isFemale) {
+        renderMaleEnergyTab(root);
+        return;
+      }
+
+      const insights = getCycleInsights();
+      const cd = state.settings.cycleData;
+      const selLog = cd.dailyLogs[cycleSelectedDate] || { flow: "None", mood: "", symptoms: [], note: "" };
+      const selIsPeriod = isDateLoggedPeriod(cycleSelectedDate, insights);
+
+      // Build Monthly Calendar Cells
+      const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+      const firstDay = new Date(cycleCalYear, cycleCalMonth, 1).getDay();
+      const daysInMonth = new Date(cycleCalYear, cycleCalMonth + 1, 0).getDate();
+      const today = todayISO();
+
+      let calCellsHtml = "";
+      for (let i = 0; i < firstDay; i++) calCellsHtml += `<div></div>`;
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const iso = `${cycleCalYear}-${String(cycleCalMonth + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+        const isPeriod = isDateLoggedPeriod(iso, insights);
+        const isPredicted = !isPeriod && insights.hasData && iso >= insights.nextPeriodStart && iso <= addDaysISO(insights.nextPeriodStart, insights.avgDuration - 1);
+        const isOvulation = !isPeriod && insights.hasData && iso === insights.ovulationDate;
+        const isFertile = !isPeriod && !isOvulation && insights.hasData && iso >= insights.fertileStart && iso <= insights.fertileEnd;
+        const log = cd.dailyLogs[iso];
+        const hasLogDot = !!(log && (log.mood || (log.symptoms && log.symptoms.length) || log.note || (log.flow && log.flow !== "None")));
+
+        const classes = [
+          "cal-day",
+          isPeriod ? "cal-period" : "",
+          isPredicted ? "cal-predicted" : "",
+          isOvulation ? "cal-ovulation" : "",
+          isFertile ? "cal-fertile" : "",
+          iso === cycleSelectedDate ? "cal-selected" : "",
+          iso === today ? "cal-today-ring" : ""
+        ].join(" ");
+
+        calCellsHtml += `
+          <button type="button" data-action="cycle-select-date" data-date="${iso}" class="${classes}">
+            <span>${day}</span>
+            ${hasLogDot ? `<span class="w-1 h-1 rounded-full ${isPeriod ? "bg-white" : "bg-[var(--accent)]"} mt-0.5"></span>` : ""}
+          </button>`;
+      }
+
+      const flows = ["None", "Spotting", "Light", "Medium", "Heavy"];
+      const moods = ["Calm", "Happy", "Energetic", "Sensitive", "Anxious", "Tired", "Irritable"];
+      const symptoms = ["Cramps", "Headache", "Bloating", "Fatigue", "Backache", "Cravings", "Acne", "Breast Tenderness", "Nausea", "Good Sleep"];
+
+      root.innerHTML = `
+        <div class="flex items-end justify-between">
+          <div>
+            <p class="text-[10px] font-mono-ui uppercase tracking-[0.2em] text-accent font-semibold">Body Rhythm</p>
+            <h1 class="font-editorial text-4xl font-bold text-ink leading-tight">Cycle <span class="italic font-normal">Care</span></h1>
+          </div>
+          <button type="button" data-action="cycle-toggle-settings" class="px-3 py-1.5 rounded-full surface-ui text-[11px] font-bold text-ink">
+            ⚙ Settings
+          </button>
+        </div>
+
+        <!-- 1-TAP QUICK LOGGING HERO CARD + PHASE RING -->
+        <div class="card-ui rounded-3xl p-4 space-y-4">
+          <div class="flex items-center gap-4">
+            <div class="w-20 h-20 rounded-full border-4 border-[var(--accent)] bg-accent-soft flex flex-col items-center justify-center shrink-0">
+              <span class="text-[10px] font-mono-ui uppercase text-muted">Day</span>
+              <span class="font-editorial text-3xl font-bold text-ink leading-none">${insights.hasData ? insights.cycleDay : "—"}</span>
+            </div>
+            <div class="min-w-0 flex-1 space-y-1">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="px-2.5 py-0.5 rounded-full bg-accent-soft text-[10px] font-bold uppercase tracking-wider">${escapeHtml(insights.phase)} Phase</span>
+                ${insights.hasData ? `<span class="text-[11px] font-mono-ui text-muted">${insights.daysUntilNext >= 0 ? `Next in ${insights.daysUntilNext}d` : `${Math.abs(insights.daysUntilNext)}d late`}</span>` : ""}
+              </div>
+              <p class="text-xs text-ink leading-relaxed">${escapeHtml(insights.phaseTip)}</p>
+            </div>
+          </div>
+
+          <button type="button" data-action="cycle-quick-period-today" class="w-full py-3 rounded-2xl bg-accent text-xs font-bold shadow-sm hover:opacity-95 active:scale-[0.99] transition">
+            ${insights.onPeriodToday ? "✓ Period Ended Today" : "🩸 Period Started Today"}
+          </button>
+        </div>
+
+        <!-- COLLAPSIBLE CYCLE SETTINGS -->
+        ${cycleSettingsOpen ? `
+          <div class="card-ui rounded-3xl p-4 space-y-3">
+            <p class="text-[10px] font-mono-ui uppercase tracking-widest text-accent font-semibold">Cycle Preferences</p>
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="text-[10px] text-muted block mb-1">Cycle Length (days)</label>
+                <input id="cycle-len-input" type="number" min="20" max="45" value="${cd.cycleLength || 28}" class="w-full px-3 py-2 rounded-xl surface-ui text-xs font-mono-ui text-ink outline-none" />
+              </div>
+              <div>
+                <label class="text-[10px] text-muted block mb-1">Period Duration (days)</label>
+                <input id="cycle-dur-input" type="number" min="2" max="10" value="${cd.periodDuration || 5}" class="w-full px-3 py-2 rounded-xl surface-ui text-xs font-mono-ui text-ink outline-none" />
+              </div>
+            </div>
+            <div class="flex gap-2">
+              <button type="button" data-action="cycle-save-settings" class="flex-1 py-2 rounded-xl bg-accent text-xs font-bold">Save Preferences</button>
+              <button type="button" data-action="set-gender-mode" data-mode="male" class="px-3 py-2 rounded-xl surface-ui text-xs font-bold text-ink">Switch to Energy Mode</button>
+            </div>
+          </div>
+        ` : ""}
+
+        <!-- INTERACTIVE MONTHLY CALENDAR -->
+        <div class="card-ui rounded-3xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <button type="button" data-action="cycle-prev-month" class="w-8 h-8 rounded-full surface-ui text-xs font-bold text-ink">‹</button>
+            <div class="text-center">
+              <p class="font-editorial text-xl font-bold text-ink">${monthNames[cycleCalMonth]} ${cycleCalYear}</p>
+            </div>
+            <div class="flex items-center gap-1">
+              <button type="button" data-action="cycle-jump-today" class="px-2.5 py-1 rounded-full surface-ui text-[10px] font-bold text-ink">Today</button>
+              <button type="button" data-action="cycle-next-month" class="w-8 h-8 rounded-full surface-ui text-xs font-bold text-ink">›</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-7 gap-1 text-center text-[10px] font-mono-ui text-muted">
+            <span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span>
+          </div>
+          <div class="grid grid-cols-7 gap-1.5">${calCellsHtml}</div>
+
+          <div class="flex flex-wrap gap-3 pt-1 text-[10px] text-muted">
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[#d9466a]"></span>Period</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full border border-dashed border-[#d9466a]"></span>Predicted</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-[#2b8a70]/40"></span>Fertile / Ovulation</span>
+          </div>
+        </div>
+
+        <!-- 1-TAP DAILY FLOW, MOOD & SYMPTOM LOGGER -->
+        <div class="card-ui rounded-3xl p-4 space-y-3.5">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <p class="text-[10px] font-mono-ui uppercase tracking-widest text-accent font-semibold">Daily Log</p>
+              <h2 class="font-editorial text-2xl font-bold text-ink">${cycleSelectedDate === today ? "Today" : cycleSelectedDate}</h2>
+            </div>
+            <button type="button" data-action="cycle-toggle-selected-period" class="px-3 py-1.5 rounded-full ${selIsPeriod ? "bg-rose-600 text-white" : "surface-ui text-ink"} text-[11px] font-bold">
+              ${selIsPeriod ? "🩸 Period Day ✓" : "+ Period Day"}
+            </button>
+          </div>
+
+          <!-- Flow Pills -->
+          <div class="space-y-1.5">
+            <p class="text-[10px] font-mono-ui uppercase text-muted">Flow</p>
+            <div class="flex flex-wrap gap-1.5">
+              ${flows.map((f) => `
+                <button type="button" data-action="cycle-set-flow" data-flow="${f}" class="px-3 py-1.5 rounded-full text-[11px] font-bold ${
+                  (selLog.flow || "None") === f ? "bg-accent" : "surface-ui text-ink"
+                }">${f}</button>
+              `).join("")}
+            </div>
+          </div>
+
+          <!-- Mood Chips -->
+          <div class="space-y-1.5">
+            <p class="text-[10px] font-mono-ui uppercase text-muted">Mood</p>
+            <div class="flex flex-wrap gap-1.5">
+              ${moods.map((m) => `
+                <button type="button" data-action="cycle-set-mood" data-mood="${m}" class="px-3 py-1.5 rounded-full text-[11px] font-bold ${
+                  selLog.mood === m ? "bg-accent" : "surface-ui text-ink"
+                }">${m}</button>
+              `).join("")}
+            </div>
+          </div>
+
+          <!-- Multi-Select Symptoms -->
+          <div class="space-y-1.5">
+            <p class="text-[10px] font-mono-ui uppercase text-muted">Symptoms (multi-select)</p>
+            <div class="flex flex-wrap gap-1.5">
+              ${symptoms.map((sym) => {
+                const active = Array.isArray(selLog.symptoms) && selLog.symptoms.includes(sym);
+                return `<button type="button" data-action="cycle-toggle-symptom" data-symptom="${sym}" class="px-2.5 py-1.5 rounded-full text-[11px] font-semibold ${
+                  active ? "bg-accent" : "surface-ui text-ink"
+                }">${sym}</button>`;
+              }).join("")}
+            </div>
+          </div>
+
+          <!-- Daily Note -->
+          <input id="cycle-daily-note-input" type="text" value="${escapeHtml(selLog.note || "")}" placeholder="Optional note for ${cycleSelectedDate}..." class="w-full px-3.5 py-2.5 rounded-2xl surface-ui text-xs text-ink outline-none" />
+        </div>
+
+        <!-- CYCLE INSIGHTS & HISTORY CARD -->
+        <div class="card-ui rounded-3xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="font-editorial text-2xl font-bold text-ink">Cycle Insights &amp; History</h2>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <div class="surface-ui rounded-2xl p-3 text-center">
+              <p class="text-[10px] font-mono-ui uppercase text-muted">Avg Cycle</p>
+              <p class="font-editorial text-2xl font-bold text-ink">${insights.avgCycle} days</p>
+            </div>
+            <div class="surface-ui rounded-2xl p-3 text-center">
+              <p class="text-[10px] font-mono-ui uppercase text-muted">Avg Period</p>
+              <p class="font-editorial text-2xl font-bold text-ink">${insights.avgDuration} days</p>
+            </div>
+          </div>
+
+          <!-- Add Past Period -->
+          <div class="flex gap-2">
+            <input id="cycle-past-start-input" type="date" class="flex-1 px-3 py-2 rounded-xl surface-ui text-xs font-mono-ui text-ink outline-none" />
+            <button type="button" data-action="cycle-add-past" class="px-3.5 py-2 rounded-xl bg-accent-soft text-[11px] font-bold shrink-0">+ Add Past</button>
+          </div>
+
+          <!-- Past Cycles List -->
+          <div class="space-y-1.5">
+            ${insights.history.length ? insights.history.slice(0, 8).map((h, idx) => {
+              const prev = insights.history[idx + 1];
+              const len = prev ? `${diffDaysISO(prev.start, h.start)}d cycle` : "Logged";
+              return `
+                <div class="surface-ui rounded-xl px-3 py-2 flex items-center justify-between text-xs">
+                  <div>
+                    <span class="font-mono-ui font-bold text-ink">${h.start}</span>
+                    ${h.end ? `<span class="text-muted"> → ${h.end}</span>` : ""}
+                    <span class="ml-2 text-[10px] text-accent font-semibold">${len}</span>
+                  </div>
+                  <button type="button" data-action="cycle-delete-history" data-start="${h.start}" class="text-[11px] text-rose-500 font-bold">✕</button>
+                </div>`;
+            }).join("") : `<p class="text-xs text-muted">No past periods logged yet.</p>`}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderMaleEnergyTab(root) {
+      const today = todayISO();
+      const log = state.settings.energyLogs[today] || { score: 0, note: "" };
+      const recentKeys = Object.keys(state.settings.energyLogs).sort().reverse().slice(0, 7);
+
+      root.innerHTML = `
+        <div class="flex items-end justify-between">
+          <div>
+            <p class="text-[10px] font-mono-ui uppercase tracking-[0.2em] text-accent font-semibold">Daily Vitality</p>
+            <h1 class="font-editorial text-4xl font-bold text-ink leading-tight">Energy &amp; <span class="italic font-normal">Focus</span></h1>
+          </div>
+          <button type="button" data-action="set-gender-mode" data-mode="female" class="px-3 py-1.5 rounded-full surface-ui text-[11px] font-bold text-ink">☾ Cycle Mode</button>
+        </div>
+
+        <div class="card-ui rounded-3xl p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="font-editorial text-2xl font-bold text-ink">Today's Score</h2>
+            <span class="font-mono-ui text-xs text-accent font-bold">${log.score || "--"}/5</span>
+          </div>
+          <div class="grid grid-cols-5 gap-2">
+            ${[1, 2, 3, 4, 5].map((n) => `
+              <button type="button" data-action="set-energy-score" data-score="${n}" class="py-2.5 rounded-xl text-xs font-bold ${log.score === n ? "bg-accent" : "surface-ui text-ink"}">${n}</button>
+            `).join("")}
+          </div>
+          <input id="energy-note-input" type="text" value="${escapeHtml(log.note || "")}" placeholder="Quick focus note for today..." class="w-full px-3.5 py-2.5 rounded-2xl surface-ui text-xs text-ink outline-none" />
+        </div>
+
+        <div class="card-ui rounded-3xl p-4 space-y-2">
+          <p class="text-[10px] font-mono-ui uppercase tracking-widest text-muted font-semibold">Recent 7 Days</p>
+          ${recentKeys.length ? recentKeys.map((k) => {
+            const e = state.settings.energyLogs[k];
+            return `<div class="surface-ui rounded-xl px-3 py-2 flex items-center justify-between text-xs"><span class="font-mono-ui text-muted">${k}</span><span class="font-bold text-ink">${e.score || "-"}/5 ${escapeHtml(e.note || "")}</span></div>`;
+          }).join("") : `<p class="text-xs text-muted">No energy logs yet.</p>`}
+        </div>
+      `;
+    }
+
+    /* -----------------------------------------------------------------------
+       8. VISION BOARD ENGINE (PHOTO COMPRESS, URL, QUOTE, LIGHTBOX)
+       ----------------------------------------------------------------------- */
+    function estimateVisionBytes() {
+      try {
+        return new Blob([JSON.stringify(state.visionBoard || [])]).size;
+      } catch (_) {
+        return 0;
+      }
+    }
+
+    function updateVisionStorageLabel() {
+      const el = $("vision-storage-label");
+      if (!el) return;
+      const kb = Math.round(estimateVisionBytes() / 1024);
+      el.textContent = `${kb} KB / 700 KB`;
+    }
+
+    function compressImageToDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error("File read failed"));
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = () => reject(new Error("Invalid image"));
+          img.onload = () => {
+            const maxW = 420;
+            const scale = img.width > maxW ? maxW / img.width : 1;
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL("image/jpeg", 0.65));
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function setVisionModalMode(mode) {
+      visionModalMode = mode;
+      ["upload", "url", "quote"].forEach((m) => {
+        const btn = $(`vb-mode-${m}`);
+        const panel = $(`vb-panel-${m}`);
+        if (btn) btn.className = `py-1.5 rounded-xl text-[11px] font-bold ${m === mode ? "bg-accent" : "text-muted"}`;
+        if (panel) panel.classList.toggle("hidden", m !== mode);
+      });
+    }
+
+    function openVisionModal(editItem = null) {
+      editingVisionId = editItem ? editItem.id : null;
+      $("vision-modal-title").textContent = editItem ? "Edit Vision Card" : "Add to Vision Board";
+      visionUploadedDataUrl = editItem && editItem.kind === "upload" ? editItem.image : "";
+      $("vb-url-input").value = editItem && editItem.kind === "url" ? editItem.image : "";
+      $("vb-quote-input").value = editItem && editItem.kind === "quote" ? editItem.quote : "";
+      $("vb-caption-input").value = editItem ? (editItem.caption || "") : "";
+      $("vb-category-input").value = editItem ? (editItem.category || "Mindset") : "Mindset";
+      $("vb-target-input").value = editItem ? (editItem.target || "") : "";
+
+      const upPrev = $("vb-upload-preview");
+      if (visionUploadedDataUrl) {
+        upPrev.src = visionUploadedDataUrl;
+        upPrev.classList.remove("hidden");
+      } else {
+        upPrev.classList.add("hidden");
+      }
+
+      const urlPrev = $("vb-url-preview");
+      if (editItem && editItem.kind === "url" && editItem.image) {
+        urlPrev.src = editItem.image;
+        urlPrev.classList.remove("hidden");
+      } else {
+        urlPrev.classList.add("hidden");
+      }
+
+      setVisionModalMode(editItem ? editItem.kind : "upload");
+      updateVisionStorageLabel();
+      $("vision-modal")?.classList.add("open");
+    }
+
+    function renderVisionBoard() {
+      const filtersEl = $("vision-filter-pills");
+      const gridEl = $("vision-board-grid");
+      const previewEl = $("season-vision-preview");
+
+      const categories = ["All", "Manifested", "Career", "Health", "Travel", "Love", "Style", "Home", "Mindset"];
+      if (filtersEl) {
+        filtersEl.innerHTML = categories.map((cat) => `
+          <button type="button" data-action="vision-filter" data-category="${cat}" class="px-3 py-1.5 rounded-full text-[11px] font-bold shrink-0 ${
+            activeVisionFilter === cat ? "bg-accent" : "surface-ui text-ink"
+          }">${cat}</button>
+        `).join("");
+      }
+
+      const items = state.visionBoard || [];
+      const filtered = items.filter((item) => {
+        if (activeVisionFilter === "All") return true;
+        if (activeVisionFilter === "Manifested") return !!item.manifested;
+        return item.category === activeVisionFilter;
+      });
+
+      if (gridEl) {
+        if (!filtered.length) {
+          gridEl.innerHTML = `
+            <div class="col-span-2 card-ui rounded-3xl p-6 text-center space-y-2" style="column-span: all;">
+              <p class="font-editorial text-2xl font-bold text-ink">Your Vision Board awaits</p>
+              <p class="text-xs text-muted">Pin photos, aesthetic quotes, and 12-week dreams you are calling in.</p>
+              <button type="button" data-action="open-vision-modal" class="mt-2 px-4 py-2 rounded-full bg-accent text-xs font-bold">+ Add First Vision</button>
+            </div>`;
+        } else {
+          gridEl.innerHTML = filtered.map((item) => {
+            const mediaHtml = item.kind === "quote"
+              ? `<div class="${escapeHtml(item.gradient || "vb-grad-blush")} p-5 min-h-[140px] flex items-center justify-center text-center">
+                   <p class="font-editorial italic text-xl leading-snug">“${escapeHtml(item.quote || "")}”</p>
+                 </div>`
+              : `<img src="${escapeHtml(item.image || "")}" alt="${escapeHtml(item.caption || "Vision")}" onerror="this.src='https://placehold.co/400x300/f7ebee/b83254?text=Vision'" class="w-full h-auto object-cover block" />`;
+
+            return `
+              <article data-action="open-vision-lightbox" data-id="${item.id}" class="vision-card card-ui rounded-2xl overflow-hidden cursor-pointer hover:opacity-95 transition">
+                <div class="relative">
+                  ${mediaHtml}
+                  ${item.manifested ? `<span class="absolute top-2 right-2 px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[9px] font-bold shadow">Manifested ✓</span>` : ""}
+                </div>
+                <div class="p-2.5 space-y-1">
+                  ${item.caption ? `<p class="text-xs font-bold text-ink leading-snug">${escapeHtml(item.caption)}</p>` : ""}
+                  <div class="flex items-center justify-between gap-1 text-[10px] text-muted">
+                    <span class="px-2 py-0.5 rounded-full surface-ui font-semibold">${escapeHtml(item.category || "Mindset")}</span>
+                    ${item.target ? `<span class="font-mono-ui truncate">${escapeHtml(item.target)}</span>` : ""}
+                  </div>
+                </div>
+              </article>`;
+          }).join("");
+        }
+      }
+
+      // Season Quick Preview
+      if (previewEl) {
+        if (!items.length) {
+          previewEl.innerHTML = `<p class="col-span-3 text-xs text-muted">Add photos or quotes to your Vision Board to see them here.</p>`;
+        } else {
+          previewEl.innerHTML = items.slice(0, 3).map((item) => {
+            if (item.kind === "quote") {
+              return `<div data-action="jump-vision-board" class="${escapeHtml(item.gradient || "vb-grad-blush")} rounded-2xl p-2.5 h-24 flex items-center justify-center text-center cursor-pointer overflow-hidden">
+                <p class="font-editorial italic text-xs line-clamp-3">“${escapeHtml(item.quote || "")}”</p>
+              </div>`;
+            }
+            return `<img data-action="jump-vision-board" src="${escapeHtml(item.image || "")}" alt="Vision" class="w-full h-24 object-cover rounded-2xl cursor-pointer border border-[var(--border)]" />`;
+          }).join("");
+        }
+      }
+    }
+
+    function openVisionLightbox(id) {
+      const item = (state.visionBoard || []).find((x) => x.id === id);
+      if (!item) return;
+      const box = $("vision-lightbox-content");
+      if (!box) return;
+
+      const media = item.kind === "quote"
+        ? `<div class="${escapeHtml(item.gradient || "vb-grad-blush")} rounded-2xl p-8 text-center">
+             <p class="font-editorial italic text-3xl leading-snug">“${escapeHtml(item.quote || "")}”</p>
+           </div>`
+        : `<img src="${escapeHtml(item.image || "")}" alt="Vision" class="w-full max-h-[45dvh] object-contain rounded-2xl bg-black/5" />`;
+
+      box.innerHTML = `
+        <div class="flex items-center justify-between">
+          <span class="px-2.5 py-1 rounded-full surface-ui text-[10px] font-bold text-ink">${escapeHtml(item.category || "Mindset")}</span>
+          <button type="button" data-action="close-modals" class="w-8 h-8 rounded-full surface-ui text-xs font-bold text-ink">✕</button>
+        </div>
+        ${media}
+        <div class="space-y-1">
+          ${item.caption ? `<h3 class="font-editorial text-2xl font-bold text-ink">${escapeHtml(item.caption)}</h3>` : ""}
+          ${item.target ? `<p class="text-xs font-mono-ui text-muted">Target: ${escapeHtml(item.target)}</p>` : ""}
+        </div>
+        <div class="grid grid-cols-3 gap-2 pt-1">
+          <button type="button" data-action="vision-toggle-manifested" data-id="${item.id}" class="py-2.5 rounded-2xl ${item.manifested ? "bg-emerald-600 text-white" : "bg-accent"} text-[11px] font-bold">
+            ${item.manifested ? "Manifested ✓" : "Mark Manifested"}
+          </button>
+          <button type="button" data-action="vision-edit" data-id="${item.id}" class="py-2.5 rounded-2xl surface-ui text-[11px] font-bold text-ink">Edit</button>
+          <button type="button" data-action="vision-delete" data-id="${item.id}" class="py-2.5 rounded-2xl surface-ui text-[11px] font-bold text-rose-500">Delete</button>
+        </div>
+      `;
+      $("vision-lightbox-modal")?.classList.add("open");
+    }
+
+    /* -----------------------------------------------------------------------
+       9. TODAY, SEASON, DUMP, FILES, FUTURE & ALARMS RENDERERS
+       ----------------------------------------------------------------------- */
+    function renderTodayTab() {
+      const now = new Date();
+      $("today-date-label").textContent = now.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long" }).toUpperCase();
+      $("today-week-badge").textContent = `Week ${state.settings.currentWeek || 1}`;
+
+      // Pulse Card (Cycle Pulse or Energy Check-In)
+      const pulseEl = $("today-pulse-card");
+      if (state.settings.genderMode !== "male") {
+        const ins = getCycleInsights();
+        pulseEl.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <p class="text-[10px] font-mono-ui uppercase tracking-widest text-accent font-semibold">Cycle Pulse</p>
+              <p class="text-sm font-bold text-ink mt-0.5">
+                ${ins.hasData ? `Day ${ins.cycleDay} · ${ins.phase} Phase` : "Log your period to see today's phase"}
+              </p>
+              ${ins.hasData ? `<p class="text-[11px] text-muted mt-0.5">${ins.daysUntilNext >= 0 ? `Next predicted period in ${ins.daysUntilNext} days` : `Period ${Math.abs(ins.daysUntilNext)}d past predicted`}</p>` : ""}
+            </div>
+            <button type="button" data-action="switch-tab" data-tab="cycle" class="px-3 py-1.5 rounded-full bg-accent-soft text-[11px] font-bold shrink-0">Open →</button>
+          </div>
+          <div class="flex gap-2">
+            <button type="button" data-action="cycle-quick-period-today" class="flex-1 py-2 rounded-xl bg-accent text-[11px] font-bold">
+              ${ins.onPeriodToday ? "✓ Period Ended" : "🩸 Log Period"}
+            </button>
+            <button type="button" data-action="switch-tab" data-tab="cycle" class="flex-1 py-2 rounded-xl surface-ui text-[11px] font-bold text-ink">
+              + Log Symptoms
+            </button>
+          </div>
+        `;
+      } else {
+        const today = todayISO();
+        const log = state.settings.energyLogs[today] || { score: 0, note: "" };
+        pulseEl.innerHTML = `
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-[10px] font-mono-ui uppercase tracking-widest text-accent font-semibold">Daily Check-In</p>
+              <h2 class="font-editorial text-2xl font-bold text-ink">Energy &amp; Focus</h2>
+            </div>
+            <span class="font-mono-ui text-xs text-accent font-bold">${log.score || "--"}/5</span>
+          </div>
+          <div class="grid grid-cols-5 gap-2">
+            ${[1, 2, 3, 4, 5].map((n) => `
+              <button type="button" data-action="set-energy-score" data-score="${n}" class="py-2 rounded-xl text-xs font-bold ${log.score === n ? "bg-accent" : "surface-ui text-ink"}">${n}</button>
+            `).join("")}
+          </div>
+        `;
+      }
+
+      // Alarms Preview
+      const today = todayISO();
+      const alarms = state.settings.alarms || [];
+      const takenToday = state.settings.alarmLogs[today] || [];
+      const alarmsEl = $("today-alarms-list");
+      if (!alarms.length) {
+        alarmsEl.innerHTML = `<p class="text-xs text-muted">No medicine or daily alarms set yet.</p>`;
+      } else {
+        alarmsEl.innerHTML = alarms.map((a) => {
+          const taken = takenToday.includes(a.id);
+          return `
+            <div class="surface-ui rounded-2xl px-3 py-2 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="font-mono-ui text-[11px] text-accent font-bold">${escapeHtml(a.time)}</span>
+                <span class="text-xs font-semibold text-ink truncate ${taken ? "line-through opacity-60" : ""}">${escapeHtml(a.name)}</span>
+              </div>
+              <button type="button" data-action="toggle-alarm-taken" data-id="${a.id}" class="px-2.5 py-1 rounded-full text-[10px] font-bold ${taken ? "bg-emerald-600 text-white" : "bg-accent-soft"}">
+                ${taken ? "Taken ✓" : "Mark Taken"}
+              </button>
+            </div>`;
+        }).join("");
+      }
+
+      // Focus & Actions (Tasks)
+      const tasks = (state.thoughts || []).filter((t) => t.type === "task");
+      const openCount = tasks.filter((t) => !t.done).length;
+      $("today-open-count").textContent = `${openCount} open`;
+      const tasksEl = $("today-tasks-list");
+      if (!tasks.length) {
+        tasksEl.innerHTML = `<p class="text-xs text-muted">Add your top priorities above to shape today.</p>`;
+      } else {
+        tasksEl.innerHTML = tasks.slice(0, 15).map((t) => `
+          <div class="surface-ui rounded-2xl px-3 py-2.5 flex items-center justify-between gap-2">
+            <button type="button" data-action="toggle-thought-done" data-id="${t.id}" class="flex items-center gap-2.5 text-left flex-1 min-w-0">
+              <span class="w-4 h-4 rounded-full border border-[var(--accent)] flex items-center justify-center text-[10px] shrink-0 ${t.done ? "bg-accent" : ""}">${t.done ? "✓" : ""}</span>
+              <span class="text-xs text-ink truncate ${t.done ? "line-through opacity-55" : ""}">${escapeHtml(t.text)}</span>
+            </button>
+            <button type="button" data-action="delete-thought" data-id="${t.id}" class="text-[11px] text-muted hover:text-rose-500 px-1">✕</button>
+          </div>`).join("");
+      }
+    }
+
+    function renderSeasonTab() {
+      const done = state.settings.completedWeeks || [];
+      $("season-progress-pill").textContent = `${done.length}/12 Done`;
+
+      const grid = $("season-weeks-grid");
+      grid.innerHTML = Array.from({ length: 12 }, (_, i) => {
+        const w = i + 1;
+        const isCurrent = state.settings.currentWeek === w;
+        const isDone = done.includes(w);
+        return `
+          <button type="button" data-action="select-week" data-week="${w}" class="py-2.5 rounded-2xl text-xs font-bold transition ${
+            isCurrent ? "bg-accent shadow-sm" : isDone ? "bg-emerald-600/20 text-ink border border-emerald-600/30" : "surface-ui text-ink"
+          }">W${w}${isDone ? " ✓" : ""}</button>`;
+      }).join("");
+
+      const focusInput = $("season-week-focus-input");
+      if (focusInput && document.activeElement !== focusInput) {
+        focusInput.value = state.settings.weekFocuses[state.settings.currentWeek] || "";
+      }
+
+      // Metrics
+      const metricsEl = $("season-metrics-grid");
+      metricsEl.innerHTML = (state.settings.metrics || []).map((m) => `
+        <div class="surface-ui rounded-2xl p-2.5 text-center space-y-1">
+          <p class="text-[10px] font-mono-ui uppercase text-muted truncate">${escapeHtml(m.label)}</p>
+          <p class="font-editorial text-2xl font-bold text-ink">${escapeHtml(m.prefix || "")}${m.value}</p>
+          <div class="flex justify-center gap-1">
+            <button type="button" data-action="bump-metric" data-id="${m.id}" data-delta="-1" class="w-6 h-6 rounded-full card-ui text-xs font-bold">−</button>
+            <button type="button" data-action="bump-metric" data-id="${m.id}" data-delta="1" class="w-6 h-6 rounded-full bg-accent text-xs font-bold">+</button>
+          </div>
+        </div>`).join("");
+
+      // Goals
+      const goalsEl = $("season-goals-list");
+      const goals = state.goals || [];
+      goalsEl.innerHTML = goals.length ? goals.map((g) => `
+        <div class="surface-ui rounded-2xl px-3 py-2.5 flex items-center justify-between gap-2">
+          <button type="button" data-action="toggle-goal" data-id="${g.id}" class="flex items-center gap-2 text-left flex-1 min-w-0">
+            <span class="w-4 h-4 rounded-full border border-[var(--accent)] flex items-center justify-center text-[10px] shrink-0 ${g.done ? "bg-accent" : ""}">${g.done ? "✓" : ""}</span>
+            <span class="text-xs text-ink truncate ${g.done ? "line-through opacity-55" : ""}">${escapeHtml(g.text)}</span>
+          </button>
+          <button type="button" data-action="delete-goal" data-id="${g.id}" class="text-[11px] text-muted hover:text-rose-500">✕</button>
+        </div>`).join("") : `<p class="text-xs text-muted">Set 2–3 meaningful goals for this 12-week season.</p>`;
+    }
+
+    function renderDumpTab() {
+      const list = $("dump-list");
+      const items = state.thoughts || [];
+      list.innerHTML = items.length ? items.map((t) => `
+        <div class="card-ui rounded-2xl p-3.5 flex items-start justify-between gap-2">
+          <div class="space-y-1 min-w-0">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded-full surface-ui text-[9px] font-mono-ui uppercase font-bold text-accent">${escapeHtml(t.type || "thought")}</span>
+              <span class="text-[10px] font-mono-ui text-muted">${escapeHtml(t.date || "")}</span>
+            </div>
+            <p class="text-xs text-ink leading-relaxed">${escapeHtml(t.text)}</p>
+          </div>
+          <button type="button" data-action="delete-thought" data-id="${t.id}" class="text-[11px] text-muted hover:text-rose-500">✕</button>
+        </div>`).join("") : `<p class="text-xs text-muted text-center py-6">Your brain dump is clear.</p>`;
+    }
+
+    function renderFilesTab() {
+      const grid = $("files-folders-grid");
+      const folders = state.folders || [];
+      grid.innerHTML = folders.map((f) => `
+        <button type="button" data-action="select-folder" data-id="${f.id}" class="card-ui rounded-2xl p-3.5 text-left space-y-1 ${activeFolderId === f.id ? "ring-2 ring-[var(--accent)]" : ""}">
+          <span class="text-xl block">${escapeHtml(f.icon || "📁")}</span>
+          <p class="text-xs font-bold text-ink truncate">${escapeHtml(f.name)}</p>
+          <p class="text-[10px] text-muted truncate">${f.note ? escapeHtml(f.note.slice(0, 28)) : "Empty folder"}</p>
+        </button>`).join("");
+
+      const editor = $("files-editor-card");
+      const active = folders.find((f) => f.id === activeFolderId);
+      if (active) {
+        editor.classList.remove("hidden");
+        $("files-active-title").textContent = `${active.icon || "📁"} ${active.name}`;
+        const ta = $("files-note-textarea");
+        if (ta && document.activeElement !== ta) ta.value = active.note || "";
+      } else {
+        editor.classList.add("hidden");
+      }
+    }
+
+    function renderFutureTab() {
+      const isVision = activeFutureSubtab === "vision";
+      $("future-view-vision").classList.toggle("hidden", !isVision);
+      $("future-view-archive").classList.toggle("hidden", isVision);
+      $("future-pill-vision").className = `py-2 rounded-xl text-xs font-bold transition ${isVision ? "bg-accent" : "text-muted"}`;
+      $("future-pill-archive").className = `py-2 rounded-xl text-xs font-bold transition ${!isVision ? "bg-accent" : "text-muted"}`;
+
+      renderVisionBoard();
+
+      const manInput = $("future-manifesto-input");
+      if (manInput && document.activeElement !== manInput) {
+        manInput.value = state.settings.manifesto || "";
+      }
+
+      const lettersEl = $("future-letters-list");
+      const letters = state.letters || [];
+      lettersEl.innerHTML = letters.length ? letters.map((l) => `
+        <div class="surface-ui rounded-2xl p-3 space-y-1">
+          <div class="flex items-center justify-between">
+            <p class="text-xs font-bold text-ink">${escapeHtml(l.title || "Untitled Letter")}</p>
+            <button type="button" data-action="delete-letter" data-id="${l.id}" class="text-[10px] text-rose-500 font-bold">✕</button>
+          </div>
+          <p class="text-[10px] font-mono-ui text-muted">${escapeHtml(l.date || "")}</p>
+          <p class="text-xs text-ink whitespace-pre-wrap">${escapeHtml(l.body || "")}</p>
+        </div>`).join("") : `<p class="text-xs text-muted">No sealed letters yet.</p>`;
+    }
+
+    function renderAlarmsModal() {
+      const el = $("alarms-modal-list");
+      const alarms = state.settings.alarms || [];
+      el.innerHTML = alarms.length ? alarms.map((a) => `
+        <div class="surface-ui rounded-2xl px-3 py-2.5 flex items-center justify-between">
+          <div>
+            <span class="font-mono-ui text-xs font-bold text-accent">${escapeHtml(a.time)}</span>
+            <span class="ml-2 text-xs font-bold text-ink">${escapeHtml(a.name)}</span>
+          </div>
+          <button type="button" data-action="delete-alarm" data-id="${a.id}" class="text-xs text-rose-500 font-bold">✕</button>
+        </div>`).join("") : `<p class="text-xs text-muted text-center py-2">No alarms added yet.</p>`;
+    }
+
+    function playChime() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(528, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(792, ctx.currentTime + 0.25);
+        gain.gain.setValueAtTime(0.18, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.8);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.8);
+      } catch (_) {}
+    }
+
+    function exportAlarmsICS() {
+      const alarms = state.settings.alarms || [];
+      if (!alarms.length) { showToast("Add an alarm first"); return; }
+      const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//12 Weeks//Alarms//EN"];
+      const dt = todayISO().replace(/-/g, "");
+      alarms.forEach((a) => {
+        const tm = (a.time || "09:00").replace(":", "") + "00";
+        lines.push("BEGIN:VEVENT", `SUMMARY:${a.name}`, `DTSTART:${dt}T${tm}`, "RRULE:FREQ=DAILY", "END:VEVENT");
+      });
+      lines.push("END:VCALENDAR");
+      const blob = new Blob([lines.join("\r\n")], { type: "text/calendar" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "12weeks-alarms.ics";
+      link.click();
+      showToast("Exported 12weeks-alarms.ics");
+    }
+
+    /* -----------------------------------------------------------------------
+       10. AI MEMORY ASSISTANT (LOCAL MEMORY + GEMINI CLOUD FALLBACK)
+       ----------------------------------------------------------------------- */
+    function buildUserMemorySnapshot() {
+      const ins = getCycleInsights();
+      return JSON.stringify({
+        today: todayISO(),
+        currentWeek: state.settings.currentWeek,
+        goals: (state.goals || []).slice(0, 20),
+        thoughts: (state.thoughts || []).slice(0, 40),
+        visionBoard: (state.visionBoard || []).map((v) => ({
+          caption: v.caption || v.quote,
+          category: v.category,
+          target: v.target,
+          manifested: !!v.manifested
+        })),
+        cycle: {
+          hasData: ins.hasData,
+          cycleDay: ins.cycleDay,
+          phase: ins.phase,
+          avgCycle: ins.avgCycle,
+          avgDuration: ins.avgDuration,
+          lastPeriodStart: ins.latest?.start || "",
+          nextPeriodStart: ins.nextPeriodStart,
+          recentDailyLogs: state.settings.cycleData.dailyLogs
+        },
+        alarms: state.settings.alarms,
+        alarmLogs: state.settings.alarmLogs
+      });
+    }
+
+    function runLocalMemoryEngine(query) {
+      const q = query.toLowerCase();
+      const today = todayISO();
+
+      // 1. Vision Board Query
+      if (q.includes("vision") || q.includes("manifest") || q.includes("dream")) {
+        const vb = state.visionBoard || [];
+        if (!vb.length) return "Your Vision Board is currently empty. Head to Future → Vision Board to pin your first photo or affirmation!";
+        const manifested = vb.filter((v) => v.manifested).length;
+        const lines = vb.slice(0, 8).map((v) => `• [${v.category}] ${v.caption || v.quote || "Image Vision"}${v.manifested ? " ✓ Manifested" : ""}${v.target ? ` (Target: ${v.target})` : ""}`);
+        return `You have ${vb.length} Vision Board card(s) (${manifested} manifested):\n${lines.join("\n")}`;
+      }
+
+      // 2. Cycle / Period / Symptoms Query
+      if (q.includes("period") || q.includes("cycle") || q.includes("ovulat") || q.includes("symptom") || q.includes("cramp")) {
+        const ins = getCycleInsights();
+        if (!ins.hasData) return "No period dates are logged yet. Open the Cycle tab and tap 'Period Started Today' to start tracking.";
+        return [
+          `🩸 Cycle Status (Today: ${today}):`,
+          `• Current: Day ${ins.cycleDay} (${ins.phase} Phase)`,
+          `• Last Period Started: ${ins.latest.start}`,
+          `• Next Predicted Period: ${ins.nextPeriodStart} (${ins.daysUntilNext >= 0 ? `in ${ins.daysUntilNext} days` : `${Math.abs(ins.daysUntilNext)} days late`})`,
+          `• Avg Cycle: ${ins.avgCycle} days · Avg Period: ${ins.avgDuration} days`,
+          `• Care Tip: ${ins.phaseTip}`
+        ].join("\n");
+      }
+
+      // 3. Medicines / Alarms Query
+      if (q.includes("med") || q.includes("alarm") || q.includes("pill")) {
+        const alarms = state.settings.alarms || [];
+        if (!alarms.length) return "You don't have any medicines or daily alarms set yet.";
+        const takenToday = state.settings.alarmLogs[today] || [];
+        return `Today's Meds & Alarms (${today}):\n` + alarms.map((a) => `• ${a.time} — ${a.name} (${takenToday.includes(a.id) ? "Taken ✓" : "Pending"})`).join("\n");
+      }
+
+      // 4. Exact Date or "1 month ago" Lookup
+      let targetDate = null;
+      const isoMatch = query.match(/\b(\d{4}-\d{2}-\d{2})\b/);
+      if (isoMatch) {
+        targetDate = isoMatch[1];
+      } else if (q.includes("1 month ago") || q.includes("one month ago")) {
+        const d = new Date();
+        d.setMonth(d.getMonth() - 1);
+        targetDate = formatDateISO(d);
+      } else if (q.includes("yesterday")) {
+        targetDate = addDaysISO(today, -1);
+      }
+
+      if (targetDate) {
+        const dayThoughts = (state.thoughts || []).filter((t) => t.date === targetDate);
+        const dayCycle = state.settings.cycleData.dailyLogs[targetDate];
+        const dayMeds = state.settings.alarmLogs[targetDate] || [];
+        const parts = [`📅 Archive for ${targetDate}:`];
+        if (dayThoughts.length) {
+          parts.push("Entries:\n" + dayThoughts.map((t) => `• [${t.type}] ${t.text}${t.done ? " ✓" : ""}`).join("\n"));
+        }
+        if (dayCycle) {
+          const syms = (dayCycle.symptoms || []).join(", ");
+          parts.push(`Cycle Log: Flow=${dayCycle.flow || "None"}, Mood=${dayCycle.mood || "—"}${syms ? `, Symptoms=${syms}` : ""}${dayCycle.note ? `, Note="${dayCycle.note}"` : ""}`);
+        }
+        if (dayMeds.length) {
+          parts.push(`Meds Taken: ${dayMeds.length} logged`);
+        }
+        if (parts.length === 1) parts.push("Nothing was logged on this date.");
+        return parts.join("\n\n");
+      }
+
+      // 5. Default Summary (Recent Wins & Active Goals)
+      const activeGoals = (state.goals || []).filter((g) => !g.done);
+      const recent = (state.thoughts || []).slice(0, 5);
+      return [
+        `✨ Snapshot for ${today} (Week ${state.settings.currentWeek}):`,
+        `• Active 12-Week Goals: ${activeGoals.length ? activeGoals.map((g) => g.text).join("; ") : "None yet"}`,
+        `• Vision Board Cards: ${(state.visionBoard || []).length}`,
+        `• Recent Entries:\n${recent.length ? recent.map((t) => `  - [${t.date || ""}] ${t.text}`).join("\n") : "  None yet"}`
+      ].join("\n");
+    }
+
+    async function ensureFirebaseAI() {
+      if (cachedAISdk) return cachedAISdk;
+      if (!app) return null;
+      try {
+        const aiModule = await import("https://www.gstatic.com/firebasejs/11.6.1/firebase-ai.js");
+        const aiInstance = aiModule.getAI(app, { backend: new aiModule.GoogleAIBackend() });
+        cachedAISdk = { aiModule, aiInstance };
+        return cachedAISdk;
+      } catch (err) {
+        return null;
+      }
+    }
+
+    function updateAIStatusUI() {
+      const isCloud = aiMode === "cloud";
+      const text = isCloud ? "Gemini Cloud AI (Firebase AI Logic)" : "Smart Local Memory (Instant)";
+      const btnText = isCloud ? "Switch to Local" : "Switch to Cloud AI";
+      const dotClass = isCloud ? "w-2 h-2 rounded-full bg-amber-500 shrink-0" : "w-2 h-2 rounded-full bg-emerald-500 shrink-0";
+
+      [
+        ["ai-status-dot", "ai-status-label", "ai-engine-toggle-btn"],
+        ["ai-drawer-status-dot", "ai-drawer-status-label", "ai-drawer-engine-btn"]
+      ].forEach(([dotId, labelId, btnId]) => {
+        const dot = $(dotId);
+        const label = $(labelId);
+        const btn = $(btnId);
+        if (dot) dot.className = dotClass;
+        if (label) label.textContent = text;
+        if (btn) btn.textContent = btnText;
+      });
+    }
+
+    function renderAIChat() {
+      updateAIStatusUI();
+      const html = aiChatHistory.map((m) => {
+        const isUser = m.role === "user";
+        return `
+          <div class="flex flex-col ${isUser ? "items-end" : "items-start"}">
+            <div class="max-w-[88%] px-3.5 py-2.5 rounded-2xl text-xs leading-relaxed whitespace-pre-wrap ${
+              isUser ? "bg-accent rounded-br-sm" : "surface-ui text-ink rounded-bl-sm"
+            }">${escapeHtml(m.text)}</div>
+            ${m.meta ? `<span class="text-[9px] text-muted mt-1 px-1">${escapeHtml(m.meta)}</span>` : ""}
+          </div>`;
+      }).join("") + (aiBusy ? `
+        <div class="flex items-start">
+          <div class="px-3.5 py-2.5 rounded-2xl surface-ui flex items-center gap-1.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-current ai-dot"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-current ai-dot"></span>
+            <span class="w-1.5 h-1.5 rounded-full bg-current ai-dot"></span>
+          </div>
+        </div>` : "");
+
+      ["ai-chat-messages", "ai-drawer-messages"].forEach((id) => {
+        const box = $(id);
+        if (box) {
+          box.innerHTML = html;
+          box.scrollTop = box.scrollHeight;
+        }
+      });
+    }
+
+    async function askAIAssistant(promptText) {
+      const clean = promptText.trim();
+      if (!clean) return;
+
+      if (aiAbortController) {
+        try { aiAbortController.abort(); } catch (_) {}
+      }
+      aiAbortController = new AbortController();
+      const mySeq = ++aiRequestSeq;
+
+      aiChatHistory.push({ role: "user", text: clean });
+      aiBusy = true;
+      renderAIChat();
+
+      let replyText = "";
+      let metaNote = "";
+
+      try {
+        const useCloud = aiMode === "cloud" && !isLocalGuest && navigator.onLine;
+        if (useCloud) {
+          try {
+            const timeoutPromise = new Promise((_, reject) => {
+              const timer = setTimeout(() => reject(new Error("AI request timed out after 8s")), 8000);
+              aiAbortController.signal.addEventListener("abort", () => {
+                clearTimeout(timer);
+                reject(new Error("Aborted"));
+              }, { once: true });
+            });
+
+            const cloudPromise = (async () => {
+              const sdk = await ensureFirebaseAI();
+              if (!sdk) throw new Error("Firebase AI SDK unavailable");
+              const { aiModule: mod, aiInstance: ai } = sdk;
+              const systemPrompt = [
+                "You are the user's warm, concise Personal Chief of Staff inside the '12 Weeks' planner.",
+                "Answer using ONLY the JSON snapshot below (including Vision Board, Cycle Tracker, Meds, Goals, and Thoughts).",
+                "USER PLANNER SNAPSHOT:\n" + buildUserMemorySnapshot()
+              ].join("\n");
+              const model = mod.getGenerativeModel(ai, { model: "gemini-2.5-flash" });
+              const result = await model.generateContent(`${systemPrompt}\n\nUSER QUESTION:\n${clean}`);
+              const txt = result?.response?.text?.() || "";
+              if (!txt) throw new Error("Empty response");
+              return txt;
+            })();
+
+            replyText = await Promise.race([cloudPromise, timeoutPromise]);
+            metaNote = "Gemini Cloud AI · Firebase AI Logic";
+          } catch (err) {
+            if (mySeq !== aiRequestSeq) return;
+            replyText = runLocalMemoryEngine(clean);
+            metaNote = "Cloud AI unavailable — answered with Local Memory";
+          }
+        } else {
+          replyText = runLocalMemoryEngine(clean);
+          metaNote = isLocalGuest ? "Smart Local Memory (Guest Mode)" : "Smart Local Memory (Instant)";
+        }
+
+        if (mySeq !== aiRequestSeq) return;
+        aiChatHistory.push({ role: "assistant", text: replyText, meta: metaNote });
+      } catch (_) {
+        if (mySeq !== aiRequestSeq) return;
+        aiChatHistory.push({ role: "assistant", text: runLocalMemoryEngine(clean), meta: "Smart Local Memory" });
+      } finally {
+        if (mySeq === aiRequestSeq) {
+          aiBusy = false;
+          renderAIChat();
+        }
+      }
+    }
+
+    /* -----------------------------------------------------------------------
+       11. MASTER RENDER & DOCUMENT-LEVEL EVENT DELEGATION
+       ----------------------------------------------------------------------- */
+    function renderAll() {
+      renderTodayTab();
+      renderSeasonTab();
+      renderDumpTab();
+      renderFilesTab();
+      renderCycleTab();
+      renderFutureTab();
+      renderAIChat();
+    }
+
+    function showAppShell() {
+      $("auth-screen")?.classList.add("hidden");
+      $("app-shell")?.classList.remove("hidden");
+      applyTheme(state.settings.theme, false);
+      renderAll();
+    }
+
+    function showAuthScreen() {
+      $("app-shell")?.classList.add("hidden");
+      $("auth-screen")?.classList.remove("hidden");
+    }
+
+    function init() {
+      generateAppLogo();
+
+      // 1. Document-Level Click Delegation (Zero inline onclick)
+      document.addEventListener("click", async (e) => {
+        const target = e.target.closest("[data-action]");
+        if (!target) {
+          if (e.target.classList.contains("modal-backdrop")) closeAllModals();
+          return;
+        }
+
+        const action = target.dataset.action;
+        try {
+          switch (action) {
+            // Auth Actions
+            case "auth-google":
+              if (!auth) { showToast("Use Guest mode in offline preview"); return; }
+              await signInWithPopup(auth, new GoogleAuthProvider());
+              break;
+
+            case "auth-signup": {
+              if (!auth) { showToast("Use Guest mode in offline preview"); return; }
+              const rawId = $("auth-id-input").value.trim();
+              const pass = $("auth-pass-input").value;
+              const email = rawId.includes("@") ? rawId : `${rawId.toLowerCase().replace(/[^a-z0-9]/g, "")}@12weeks.local`;
+              await createUserWithEmailAndPassword(auth, email, pass);
+              break;
+            }
+
+            case "auth-guest":
+              isLocalGuest = true;
+              cloudHydrated = true;
+              try {
+                const saved = localStorage.getItem(LOCAL_STORAGE_KEY);
+                state = saved ? deepMergeState(JSON.parse(saved)) : getDefaultState();
+              } catch (_) { state = getDefaultState(); }
+              setSyncPill("GUEST");
+              showAppShell();
+              break;
+
+            case "logout":
+              if (unsubFirestore) { try { unsubFirestore(); } catch (_) {} }
+              isLocalGuest = false;
+              cloudHydrated = false;
+              currentUser = null;
+              if (auth) await signOut(auth).catch(() => {});
+              showAuthScreen();
+              break;
+
+            // Navigation & Layout
+            case "switch-tab":
+              switchTab(target.dataset.tab);
+              break;
+
+            case "toggle-wide": {
+              const shell = $("app-shell");
+              shell.classList.toggle("wide-mode");
+              $("wide-toggle-btn").textContent = shell.classList.contains("wide-mode") ? "Phone" : "Wide";
+              break;
+            }
+
+            case "close-modals":
+              closeAllModals();
+              break;
+
+            case "open-settings":
+              $("settings-modal")?.classList.add("open");
+              break;
+
+            case "open-alarms":
+              renderAlarmsModal();
+              $("alarms-modal")?.classList.add("open");
+              break;
+
+            case "open-ai-drawer":
+              renderAIChat();
+              $("ai-drawer-modal")?.classList.add("open");
+              break;
+
+            case "set-theme":
+              applyTheme(target.dataset.theme, true);
+              showToast(`Theme: ${target.dataset.theme}`);
+              break;
+
+            case "set-gender-mode":
+              state.settings.genderMode = target.dataset.mode;
+              scheduleSave();
+              renderAll();
+              showToast(target.dataset.mode === "female" ? "Cycle Mode active" : "Energy Mode active");
+              break;
+
+            case "download-app-logo": {
+              if (!generatedLogoDataUrl) return;
+              const a = document.createElement("a");
+              a.href = generatedLogoDataUrl;
+              a.download = "apple-touch-icon.png";
+              a.click();
+              showToast("Downloaded apple-touch-icon.png");
+              break;
+            }
+
+            // Today & Dump
+            case "toggle-thought-done": {
+              const item = state.thoughts.find((t) => t.id === target.dataset.id);
+              if (item) { item.done = !item.done; scheduleSave(); renderAll(); }
+              break;
+            }
+
+            case "delete-thought":
+              state.thoughts = state.thoughts.filter((t) => t.id !== target.dataset.id);
+              scheduleSave();
+              renderAll();
+              break;
+
+            // Season
+            case "select-week":
+              state.settings.currentWeek = Number(target.dataset.week);
+              scheduleSave();
+              renderSeasonTab();
+              renderTodayTab();
+              break;
+
+            case "toggle-current-week-done": {
+              const w = state.settings.currentWeek;
+              const list = state.settings.completedWeeks || [];
+              state.settings.completedWeeks = list.includes(w) ? list.filter((x) => x !== w) : [...list, w];
+              scheduleSave();
+              renderSeasonTab();
+              break;
+            }
+
+            case "bump-metric": {
+              const m = state.settings.metrics.find((x) => x.id === target.dataset.id);
+              if (m) { m.value = Math.max(0, (Number(m.value) || 0) + Number(target.dataset.delta)); scheduleSave(); renderSeasonTab(); }
+              break;
+            }
+
+            case "add-metric": {
+              const id = "m" + Date.now();
+              state.settings.metrics.push({ id, label: "new", prefix: "", value: 0 });
+              scheduleSave();
+              renderSeasonTab();
+              break;
+            }
+
+            case "toggle-goal": {
+              const g = state.goals.find((x) => x.id === target.dataset.id);
+              if (g) { g.done = !g.done; scheduleSave(); renderSeasonTab(); }
+              break;
+            }
+
+            case "delete-goal":
+              state.goals = state.goals.filter((x) => x.id !== target.dataset.id);
+              scheduleSave();
+              renderSeasonTab();
+              break;
+
+            // Files
+            case "select-folder":
+              activeFolderId = target.dataset.id;
+              renderFilesTab();
+              break;
+
+            case "add-folder": {
+              const id = "f" + Date.now();
+              state.folders.push({ id, icon: "📁", name: `Folder ${state.folders.length + 1}`, note: "" });
+              activeFolderId = id;
+              scheduleSave();
+              renderFilesTab();
+              break;
+            }
+
+            case "delete-active-folder":
+              state.folders = state.folders.filter((f) => f.id !== activeFolderId);
+              activeFolderId = null;
+              scheduleSave();
+              renderFilesTab();
+              break;
+
+            // Cycle Tracker Actions
+            case "cycle-quick-period-today":
+              togglePeriodStartedOrEndedToday();
+              break;
+
+            case "cycle-toggle-settings":
+              cycleSettingsOpen = !cycleSettingsOpen;
+              renderCycleTab();
+              break;
+
+            case "cycle-save-settings": {
+              state.settings.cycleData.cycleLength = Math.max(20, Math.min(45, Number($("cycle-len-input")?.value) || 28));
+              state.settings.cycleData.periodDuration = Math.max(2, Math.min(10, Number($("cycle-dur-input")?.value) || 5));
+              cycleSettingsOpen = false;
+              scheduleSave();
+              renderAll();
+              showToast("Cycle preferences saved");
+              break;
+            }
+
+            case "cycle-prev-month":
+              cycleCalMonth--;
+              if (cycleCalMonth < 0) { cycleCalMonth = 11; cycleCalYear--; }
+              renderCycleTab();
+              break;
+
+            case "cycle-next-month":
+              cycleCalMonth++;
+              if (cycleCalMonth > 11) { cycleCalMonth = 0; cycleCalYear++; }
+              renderCycleTab();
+              break;
+
+            case "cycle-jump-today": {
+              const n = new Date();
+              cycleCalYear = n.getFullYear();
+              cycleCalMonth = n.getMonth();
+              cycleSelectedDate = formatDateISO(n);
+              renderCycleTab();
+              break;
+            }
+
+            case "cycle-select-date":
+              cycleSelectedDate = target.dataset.date;
+              renderCycleTab();
+              break;
+
+            case "cycle-toggle-selected-period":
+              toggleSelectedDatePeriodDay();
+              break;
+
+            case "cycle-set-flow": {
+              const cd = state.settings.cycleData;
+              if (!cd.dailyLogs[cycleSelectedDate]) cd.dailyLogs[cycleSelectedDate] = {};
+              cd.dailyLogs[cycleSelectedDate].flow = target.dataset.flow;
+              scheduleSave();
+              renderCycleTab();
+              break;
+            }
+
+            case "cycle-set-mood": {
+              const cd = state.settings.cycleData;
+              if (!cd.dailyLogs[cycleSelectedDate]) cd.dailyLogs[cycleSelectedDate] = {};
+              cd.dailyLogs[cycleSelectedDate].mood = cd.dailyLogs[cycleSelectedDate].mood === target.dataset.mood ? "" : target.dataset.mood;
+              scheduleSave();
+              renderCycleTab();
+              break;
+            }
+
+            case "cycle-toggle-symptom": {
+              const cd = state.settings.cycleData;
+              if (!cd.dailyLogs[cycleSelectedDate]) cd.dailyLogs[cycleSelectedDate] = {};
+              const arr = Array.isArray(cd.dailyLogs[cycleSelectedDate].symptoms) ? cd.dailyLogs[cycleSelectedDate].symptoms : [];
+              const sym = target.dataset.symptom;
+              cd.dailyLogs[cycleSelectedDate].symptoms = arr.includes(sym) ? arr.filter((x) => x !== sym) : [...arr, sym];
+              scheduleSave();
+              renderCycleTab();
+              break;
+            }
+
+            case "cycle-add-past": {
+              const val = $("cycle-past-start-input")?.value;
+              if (!val) { showToast("Pick a past start date first"); return; }
+              const history = normalizePeriodHistory();
+              if (!history.some((h) => h.start === val)) {
+                history.push({ start: val, end: "" });
+                history.sort((a, b) => (a.start < b.start ? 1 : -1));
+                state.settings.cycleData.periodHistory = history;
+                state.settings.cycleData.lastPeriodStart = history[0].start;
+                scheduleSave();
+                renderAll();
+                showToast(`Added past period: ${val}`);
+              }
+              break;
+            }
+
+            case "cycle-delete-history": {
+              const startToRemove = target.dataset.start;
+              const history = normalizePeriodHistory().filter((h) => h.start !== startToRemove);
+              state.settings.cycleData.periodHistory = history;
+              state.settings.cycleData.lastPeriodStart = history[0]?.start || "";
+              scheduleSave();
+              renderAll();
+              showToast("Removed cycle entry");
+              break;
+            }
+
+            case "set-energy-score": {
+              const today = todayISO();
+              if (!state.settings.energyLogs[today]) state.settings.energyLogs[today] = {};
+              state.settings.energyLogs[today].score = Number(target.dataset.score);
+              scheduleSave();
+              renderAll();
+              break;
+            }
+
+            // Vision Board Actions
+            case "future-subtab":
+              activeFutureSubtab = target.dataset.subtab;
+              renderFutureTab();
+              break;
+
+            case "jump-vision-board":
+              activeFutureSubtab = "vision";
+              switchTab("future");
+              renderFutureTab();
+              break;
+
+            case "open-vision-modal":
+              openVisionModal(null);
+              break;
+
+            case "vision-mode":
+              setVisionModalMode(target.dataset.mode);
+              break;
+
+            case "vb-select-grad":
+              visionSelectedGrad = target.dataset.grad;
+              document.querySelectorAll(".vb-grad-btn").forEach((b) => {
+                b.classList.toggle("ring-2", b.dataset.grad === visionSelectedGrad);
+                b.classList.toggle("ring-[var(--ink)]", b.dataset.grad === visionSelectedGrad);
+              });
+              break;
+
+            case "vision-filter":
+              activeVisionFilter = target.dataset.category;
+              renderVisionBoard();
+              break;
+
+            case "open-vision-lightbox":
+              openVisionLightbox(target.dataset.id);
+              break;
+
+            case "vision-toggle-manifested": {
+              const item = (state.visionBoard || []).find((x) => x.id === target.dataset.id);
+              if (item) {
+                item.manifested = !item.manifested;
+                scheduleSave();
+                renderVisionBoard();
+                openVisionLightbox(item.id);
+                showToast(item.manifested ? "✦ Manifested!" : "Unmarked");
+              }
+              break;
+            }
+
+            case "vision-edit": {
+              const item = (state.visionBoard || []).find((x) => x.id === target.dataset.id);
+              closeAllModals();
+              if (item) openVisionModal(item);
+              break;
+            }
+
+            case "vision-delete":
+              state.visionBoard = (state.visionBoard || []).filter((x) => x.id !== target.dataset.id);
+              closeAllModals();
+              scheduleSave();
+              renderVisionBoard();
+              showToast("Vision card removed");
+              break;
+
+            // Alarms
+            case "toggle-alarm-taken": {
+              const today = todayISO();
+              const arr = state.settings.alarmLogs[today] || [];
+              const id = target.dataset.id;
+              state.settings.alarmLogs[today] = arr.includes(id) ? arr.filter((x) => x !== id) : [...arr, id];
+              scheduleSave();
+              renderTodayTab();
+              break;
+            }
+
+            case "delete-alarm":
+              state.settings.alarms = (state.settings.alarms || []).filter((a) => a.id !== target.dataset.id);
+              scheduleSave();
+              renderAlarmsModal();
+              renderTodayTab();
+              break;
+
+            case "test-chime":
+              playChime();
+              showToast("🔔 Chime played");
+              break;
+
+            case "export-alarms-ics":
+              exportAlarmsICS();
+              break;
+
+            // Future Archive & Backups
+            case "delete-letter":
+              state.letters = state.letters.filter((l) => l.id !== target.dataset.id);
+              scheduleSave();
+              renderFutureTab();
+              break;
+
+            case "export-json": {
+              const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+              const a = document.createElement("a");
+              a.href = URL.createObjectURL(blob);
+              a.download = `12weeks-backup-${todayISO()}.json`;
+              a.click();
+              showToast("Backup JSON downloaded");
+              break;
+            }
+
+            case "recover-legacy":
+              if (currentUser) await migrateLegacyFirestoreData(currentUser.uid, true);
+              else showToast("Sign in to cloud account to recover legacy data");
+              break;
+
+            // AI Memory Actions
+            case "ai-toggle-engine":
+              aiMode = aiMode === "cloud" ? "local" : "cloud";
+              updateAIStatusUI();
+              showToast(aiMode === "cloud" ? "Using Gemini Cloud AI" : "Using Smart Local Memory");
+              break;
+
+            case "ai-clear-chat":
+              aiRequestSeq++;
+              if (aiAbortController) { try { aiAbortController.abort(); } catch (_) {} aiAbortController = null; }
+              aiBusy = false;
+              aiChatHistory = [{
+                role: "assistant",
+                text: "Chat cleared. Ask me about any date, cycle, vision board goal, medicine log, or thought.",
+                meta: "Ready"
+              }];
+              renderAIChat();
+              showToast("Chat cleared");
+              break;
+
+            case "ai-prompt":
+              askAIAssistant(target.dataset.prompt || "");
+              break;
+          }
+        } catch (err) {
+          console.error("Action error:", action, err);
+          const errBox = $("auth-error-msg");
+          if (errBox && action.startsWith("auth-")) {
+            errBox.textContent = err.message || "Authentication failed";
+            errBox.classList.remove("hidden");
+          }
+        }
+      });
+
+      // 2. Form Submissions
+      $("auth-email-form")?.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (!auth) { showToast("Use Guest mode in offline preview"); return; }
+        try {
+          const rawId = $("auth-id-input").value.trim();
+          const pass = $("auth-pass-input").value;
+          const email = rawId.includes("@") ? rawId : `${rawId.toLowerCase().replace(/[^a-z0-9]/g, "")}@12weeks.local`;
+          await signInWithEmailAndPassword(auth, email, pass);
+        } catch (err) {
+          const errBox = $("auth-error-msg");
+          if (errBox) { errBox.textContent = err.message; errBox.classList.remove("hidden"); }
+        }
+      });
+
+      $("today-capture-form")?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const inp = $("today-capture-input");
+        const val = inp.value.trim();
+        if (!val) return;
+        state.thoughts.unshift({ id: "t" + Date.now(), text: val, type: "task", done: false, date: todayISO() });
+        inp.value = "";
+        scheduleSave();
+        renderAll();
+      });
+
+      $("season-goal-form")?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const inp = $("season-goal-input");
+        const val = inp.value.trim();
+        if (!val) return;
+        state.goals.unshift({ id: "g" + Date.now(), text: val, done: false, date: todayISO() });
+        inp.value = "";
+        scheduleSave();
+        renderSeasonTab();
+      });
+
+      $("dump-form")?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const inp = $("dump-input");
+        const val = inp.value.trim();
+        if (!val) return;
+        state.thoughts.unshift({
+          id: "t" + Date.now(),
+          text: val,
+          type: $("dump-type-select").value || "thought",
+          done: false,
+          date: todayISO()
+        });
+        inp.value = "";
+        scheduleSave();
+        renderAll();
+        showToast("Saved to Brain Dump");
+      });
+
+      $("future-letter-form")?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const title = $("future-letter-title").value.trim();
+        const body = $("future-letter-body").value.trim();
+        if (!body) return;
+        state.letters.unshift({ id: "l" + Date.now(), title: title || "To Future Me", body, date: todayISO() });
+        $("future-letter-title").value = "";
+        $("future-letter-body").value = "";
+        scheduleSave();
+        renderFutureTab();
+        showToast("Letter sealed");
+      });
+
+      $("alarm-add-form")?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = $("alarm-name-input").value.trim();
+        const time = $("alarm-time-input").value;
+        if (!name || !time) return;
+        state.settings.alarms.push({ id: "a" + Date.now(), name, time });
+        $("alarm-name-input").value = "";
+        scheduleSave();
+        renderAlarmsModal();
+        renderTodayTab();
+        showToast("Alarm added");
+      });
+
+      // Vision Board Form Submit
+      $("vision-form")?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const caption = $("vb-caption-input").value.trim();
+        const category = $("vb-category-input").value || "Mindset";
+        const target = $("vb-target-input").value.trim();
+
+        let payload = {
+          id: editingVisionId || ("vb" + Date.now()),
+          kind: visionModalMode,
+          caption,
+          category,
+          target,
+          manifested: false,
+          date: todayISO()
+        };
+
+        if (visionModalMode === "upload") {
+          if (!visionUploadedDataUrl) { showToast("Please choose a photo first"); return; }
+          payload.image = visionUploadedDataUrl;
+        } else if (visionModalMode === "url") {
+          const url = $("vb-url-input").value.trim();
+          if (!url) { showToast("Please paste an image URL"); return; }
+          payload.image = url;
+        } else {
+          const quote = $("vb-quote-input").value.trim();
+          if (!quote) { showToast("Please write a quote or affirmation"); return; }
+          payload.quote = quote;
+          payload.gradient = visionSelectedGrad;
+        }
+
+        if (editingVisionId) {
+          const idx = state.visionBoard.findIndex((x) => x.id === editingVisionId);
+          if (idx >= 0) {
+            payload.manifested = !!state.visionBoard[idx].manifested;
+            state.visionBoard[idx] = payload;
+          }
+        } else {
+          state.visionBoard.unshift(payload);
+        }
+
+        closeAllModals();
+        scheduleSave();
+        renderVisionBoard();
+        showToast(editingVisionId ? "Vision card updated" : "✦ Added to Vision Board");
+      });
+
+      // AI Forms
+      $("ai-chat-form")?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const inp = $("ai-chat-input");
+        const val = inp.value.trim();
+        if (!val) return;
+        inp.value = "";
+        askAIAssistant(val);
+      });
+
+      $("ai-drawer-form")?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const inp = $("ai-drawer-input");
+        const val = inp.value.trim();
+        if (!val) return;
+        inp.value = "";
+        askAIAssistant(val);
+      });
+
+      // 3. Input / Change Listeners
+      $("vb-file-input")?.addEventListener("change", async (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        try {
+          visionUploadedDataUrl = await compressImageToDataUrl(file);
+          const prev = $("vb-upload-preview");
+          prev.src = visionUploadedDataUrl;
+          prev.classList.remove("hidden");
+          showToast("Photo compressed & ready");
+        } catch (_) {
+          showToast("Could not process image");
+        }
+      });
+
+      $("vb-url-input")?.addEventListener("input", (e) => {
+        const val = e.target.value.trim();
+        const prev = $("vb-url-preview");
+        if (val) { prev.src = val; prev.classList.remove("hidden"); }
+        else prev.classList.add("hidden");
+      });
+
+      $("season-week-focus-input")?.addEventListener("input", (e) => {
+        state.settings.weekFocuses[state.settings.currentWeek] = e.target.value;
+        scheduleSave();
+      });
+
+      $("files-note-textarea")?.addEventListener("input", (e) => {
+        const f = state.folders.find((x) => x.id === activeFolderId);
+        if (f) { f.note = e.target.value; scheduleSave(); }
+      });
+
+      $("future-manifesto-input")?.addEventListener("input", (e) => {
+        state.settings.manifesto = e.target.value;
+        scheduleSave();
+      });
+
+      // Delegated input listener for dynamic Cycle / Energy notes
+      document.addEventListener("input", (e) => {
+        if (e.target.id === "cycle-daily-note-input") {
+          const cd = state.settings.cycleData;
+          if (!cd.dailyLogs[cycleSelectedDate]) cd.dailyLogs[cycleSelectedDate] = {};
+          cd.dailyLogs[cycleSelectedDate].note = e.target.value;
+          scheduleSave();
+        } else if (e.target.id === "energy-note-input") {
+          const today = todayISO();
+          if (!state.settings.energyLogs[today]) state.settings.energyLogs[today] = {};
+          state.settings.energyLogs[today].note = e.target.value;
+          scheduleSave();
+        }
+      });
+
+      $("ai-date-picker")?.addEventListener("change", (e) => {
+        if (e.target.value) askAIAssistant(`What did I log on ${e.target.value}?`);
+      });
+
+      $("ai-drawer-date-picker")?.addEventListener("change", (e) => {
+        if (e.target.value) askAIAssistant(`What did I log on ${e.target.value}?`);
+      });
+
+      $("import-json-input")?.addEventListener("change", (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(reader.result);
+            state = deepMergeState(parsed);
+            scheduleSave();
+            renderAll();
+            showToast("Backup imported successfully!");
+          } catch (_) {
+            showToast("Invalid JSON backup file");
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      // 4. Firebase Auth State Observer
+      if (auth) {
+        onAuthStateChanged(auth, (user) => {
+          if (user) {
+            currentUser = user;
+            isLocalGuest = false;
+            showAppShell();
+            connectUserCloud(user);
+          } else if (!isLocalGuest) {
+            showAuthScreen();
+          }
+        });
+      } else {
+        showAuthScreen();
+      }
+    }
+
+    window.addEventListener("DOMContentLoaded", init);
+  </script>
+</body>
+</html>
